@@ -38,7 +38,7 @@
             "classification"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795969483,
+          "lastModifyDate": 1795975622,
           "collection": "/api/3/workflow_collections/86775773-d884-5f65-aaab-a406195df427",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/d165fa7d-0014-5fbb-bfa0-83fec65c3874",
@@ -141,6 +141,7 @@
                 "params": {
                   "incidentId": "{{ vars.incident_id }}"
                 },
+                "mock_result": "{\n  \"data\": {\n    \"etag\": \"\\\"00000000-0000-0000-0000-000000000014\\\"\",\n    \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/contoso-sentinel/providers/Microsoft.SecurityInsights/Incidents/00000000-0000-0000-0000-000000000015\",\n    \"name\": \"00000000-0000-0000-0000-000000000015\",\n    \"properties\": {\n      \"additionalData\": {\n        \"alertProductNames\": [],\n        \"alertsCount\": 0,\n        \"bookmarksCount\": 0,\n        \"commentsCount\": 0,\n        \"tactics\": [],\n        \"techniques\": []\n      },\n      \"createdTimeUtc\": \"2026-01-01T00:00:00Z\",\n      \"description\": \"lab placeholder\",\n      \"incidentNumber\": 3,\n      \"incidentUrl\": \"https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/contoso-sentinel/providers/Microsoft.SecurityInsights/Incidents/00000000-0000-0000-0000-000000000015\",\n      \"labels\": [],\n      \"lastModifiedTimeUtc\": \"2026-01-01T00:00:00Z\",\n      \"owner\": {\n        \"assignedTo\": null,\n        \"email\": null,\n        \"objectId\": null,\n        \"ownerType\": null,\n        \"userPrincipalName\": null\n      },\n      \"providerIncidentId\": \"3\",\n      \"providerName\": \"Azure Sentinel\",\n      \"relatedAnalyticRuleIds\": [],\n      \"severity\": \"Low\",\n      \"status\": \"New\",\n      \"title\": \"Sentinel v2 lab incident\"\n    },\n    \"type\": \"Microsoft.SecurityInsights/Incidents\"\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_incident\"\n}",
                 "version": "2.0.0",
                 "name": "Microsoft Sentinel",
                 "operationTitle": "Get Incident Details",
@@ -250,6 +251,7 @@
                   "Title": "{{ vars.steps.Get_Incident.data.properties.title }}",
                   "labels": "escalated"
                 },
+                "mock_result": "{\n  \"data\": {\n    \"etag\": \"\\\"00000000-0000-0000-0000-000000000020\\\"\",\n    \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/contoso-sentinel/providers/Microsoft.SecurityInsights/Incidents/00000000-0000-0000-0000-000000000015\",\n    \"name\": \"00000000-0000-0000-0000-000000000015\",\n    \"properties\": {\n      \"additionalData\": {\n        \"alertProductNames\": [],\n        \"alertsCount\": 0,\n        \"bookmarksCount\": 0,\n        \"commentsCount\": 0,\n        \"tactics\": [],\n        \"techniques\": []\n      },\n      \"createdTimeUtc\": \"2026-01-01T00:00:00Z\",\n      \"incidentNumber\": 3,\n      \"incidentUrl\": \"https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/contoso-sentinel/providers/Microsoft.SecurityInsights/Incidents/00000000-0000-0000-0000-000000000015\",\n      \"labels\": [\n        {\n          \"labelName\": \"lab-label\",\n          \"labelType\": \"User\"\n        }\n      ],\n      \"lastModifiedTimeUtc\": \"2026-01-01T00:00:00Z\",\n      \"owner\": {\n        \"assignedTo\": null,\n        \"email\": null,\n        \"objectId\": null,\n        \"ownerType\": null,\n        \"userPrincipalName\": null\n      },\n      \"providerIncidentId\": \"3\",\n      \"providerName\": \"Azure Sentinel\",\n      \"relatedAnalyticRuleIds\": [],\n      \"severity\": \"Medium\",\n      \"status\": \"Active\",\n      \"title\": \"Sentinel v2 lab incident\"\n    },\n    \"type\": \"Microsoft.SecurityInsights/Incidents\"\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"update_incident\"\n}",
                 "version": "2.0.0",
                 "name": "Microsoft Sentinel",
                 "operationTitle": "Update Incident",
@@ -277,6 +279,7 @@
                   "Status": "Active",
                   "Title": "{{ vars.steps.Get_Incident.data.properties.title }}"
                 },
+                "mock_result": "{\n  \"data\": {\n    \"etag\": \"\\\"00000000-0000-0000-0000-000000000020\\\"\",\n    \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/contoso-sentinel/providers/Microsoft.SecurityInsights/Incidents/00000000-0000-0000-0000-000000000015\",\n    \"name\": \"00000000-0000-0000-0000-000000000015\",\n    \"properties\": {\n      \"additionalData\": {\n        \"alertProductNames\": [],\n        \"alertsCount\": 0,\n        \"bookmarksCount\": 0,\n        \"commentsCount\": 0,\n        \"tactics\": [],\n        \"techniques\": []\n      },\n      \"createdTimeUtc\": \"2026-01-01T00:00:00Z\",\n      \"incidentNumber\": 3,\n      \"incidentUrl\": \"https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/contoso-sentinel/providers/Microsoft.SecurityInsights/Incidents/00000000-0000-0000-0000-000000000015\",\n      \"labels\": [\n        {\n          \"labelName\": \"lab-label\",\n          \"labelType\": \"User\"\n        }\n      ],\n      \"lastModifiedTimeUtc\": \"2026-01-01T00:00:00Z\",\n      \"owner\": {\n        \"assignedTo\": null,\n        \"email\": null,\n        \"objectId\": null,\n        \"ownerType\": null,\n        \"userPrincipalName\": null\n      },\n      \"providerIncidentId\": \"3\",\n      \"providerName\": \"Azure Sentinel\",\n      \"relatedAnalyticRuleIds\": [],\n      \"severity\": \"Medium\",\n      \"status\": \"Active\",\n      \"title\": \"Sentinel v2 lab incident\"\n    },\n    \"type\": \"Microsoft.SecurityInsights/Incidents\"\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"update_incident\"\n}",
                 "version": "2.0.0",
                 "name": "Microsoft Sentinel",
                 "operationTitle": "Update Incident",
@@ -301,6 +304,7 @@
                 "params": {
                   "incidentId": "{{ vars.incident_id }}"
                 },
+                "mock_result": "{\n  \"data\": {\n    \"value\": []\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"get_bookmarks_list\"\n}",
                 "version": "2.0.0",
                 "name": "Microsoft Sentinel",
                 "operationTitle": "Get Incident Bookmarks List",
@@ -353,6 +357,7 @@
                   "incidentId": "{{ vars.incident_id }}",
                   "message": "{{ vars.comment }}. Linked bookmarks: {{ vars.steps.Get_Bookmarks.data.value | length }}."
                 },
+                "mock_result": "{\n  \"data\": {\n    \"etag\": \"\\\"00000000-0000-0000-0000-000000000021\\\"\",\n    \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/contoso-sentinel/providers/Microsoft.SecurityInsights/Incidents/00000000-0000-0000-0000-000000000015/Comments/00000000-0000-0000-0000-000000000022\",\n    \"name\": \"00000000-0000-0000-0000-000000000022\",\n    \"properties\": {\n      \"author\": {\n        \"email\": null,\n        \"name\": \"Comment created from external application - fortisoar-lab\",\n        \"objectId\": \"00000000-0000-0000-0000-000000000003\",\n        \"userPrincipalName\": null\n      },\n      \"createdTimeUtc\": \"2026-01-01T00:00:00Z\",\n      \"lastModifiedTimeUtc\": \"2026-01-01T00:00:00Z\",\n      \"message\": \"lab comment\"\n    },\n    \"type\": \"Microsoft.SecurityInsights/Incidents/Comments\"\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"create_incident_comment\"\n}",
                 "version": "2.0.0",
                 "name": "Microsoft Sentinel",
                 "operationTitle": "Create Incident Comment",
@@ -378,6 +383,7 @@
                   "incidentId": "{{ vars.incident_id }}",
                   "message": "{{ vars.comment }}. No bookmarks linked."
                 },
+                "mock_result": "{\n  \"data\": {\n    \"etag\": \"\\\"00000000-0000-0000-0000-000000000021\\\"\",\n    \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/contoso-sentinel/providers/Microsoft.SecurityInsights/Incidents/00000000-0000-0000-0000-000000000015/Comments/00000000-0000-0000-0000-000000000022\",\n    \"name\": \"00000000-0000-0000-0000-000000000022\",\n    \"properties\": {\n      \"author\": {\n        \"email\": null,\n        \"name\": \"Comment created from external application - fortisoar-lab\",\n        \"objectId\": \"00000000-0000-0000-0000-000000000003\",\n        \"userPrincipalName\": null\n      },\n      \"createdTimeUtc\": \"2026-01-01T00:00:00Z\",\n      \"lastModifiedTimeUtc\": \"2026-01-01T00:00:00Z\",\n      \"message\": \"lab comment\"\n    },\n    \"type\": \"Microsoft.SecurityInsights/Incidents/Comments\"\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"create_incident_comment\"\n}",
                 "version": "2.0.0",
                 "name": "Microsoft Sentinel",
                 "operationTitle": "Create Incident Comment",
@@ -422,6 +428,7 @@
                   "classification": "{{ vars.classification }}",
                   "reason": "{{ 'SuspiciousActivity' if vars.classification == 'TruePositive' else ('SuspiciousButExpected' if vars.classification == 'BenignPositive' else 'InaccurateData') }}"
                 },
+                "mock_result": "{\n  \"data\": {\n    \"etag\": \"\\\"00000000-0000-0000-0000-000000000020\\\"\",\n    \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/contoso-sentinel/providers/Microsoft.SecurityInsights/Incidents/00000000-0000-0000-0000-000000000015\",\n    \"name\": \"00000000-0000-0000-0000-000000000015\",\n    \"properties\": {\n      \"additionalData\": {\n        \"alertProductNames\": [],\n        \"alertsCount\": 0,\n        \"bookmarksCount\": 0,\n        \"commentsCount\": 0,\n        \"tactics\": [],\n        \"techniques\": []\n      },\n      \"createdTimeUtc\": \"2026-01-01T00:00:00Z\",\n      \"incidentNumber\": 3,\n      \"incidentUrl\": \"https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/contoso-sentinel/providers/Microsoft.SecurityInsights/Incidents/00000000-0000-0000-0000-000000000015\",\n      \"labels\": [\n        {\n          \"labelName\": \"lab-label\",\n          \"labelType\": \"User\"\n        }\n      ],\n      \"lastModifiedTimeUtc\": \"2026-01-01T00:00:00Z\",\n      \"owner\": {\n        \"assignedTo\": null,\n        \"email\": null,\n        \"objectId\": null,\n        \"ownerType\": null,\n        \"userPrincipalName\": null\n      },\n      \"providerIncidentId\": \"3\",\n      \"providerName\": \"Azure Sentinel\",\n      \"relatedAnalyticRuleIds\": [],\n      \"severity\": \"Medium\",\n      \"status\": \"Active\",\n      \"title\": \"Sentinel v2 lab incident\"\n    },\n    \"type\": \"Microsoft.SecurityInsights/Incidents\"\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"update_incident\"\n}",
                 "version": "2.0.0",
                 "name": "Microsoft Sentinel",
                 "operationTitle": "Update Incident",
