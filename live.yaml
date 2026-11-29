@@ -1,0 +1,135 @@
+# Live test for microsoft-sentinel-v2, run by `python -m pyfsr.connector_live`
+# (wrapped by `make live INSTANCE=<alias>`). The workspace identity comes from the box configuration
+# ("sentinel-v2-lab"). The incident, bookmark, relation, comment and watchlist come from scratch/seed.json
+# (make seed); no subscription, workspace or resource-group name is in this file.
+#
+# Branch order matters: the playbook's incident is shared. Each branch resets its own state in before:
+# and the last branch leaves the bookmark relation in place, which the top-level reads expect on the next run.
+connector: microsoft-sentinel-v2
+config: "sentinel-v2-lab"
+playbooks:
+  source: playbooks/playbooks.yaml
+  fsrpb_db: .cache/fsr_reference.db
+ops:
+  - op: get_incident_list
+    params: {}
+    note: "incident list"
+  - op: get_incident
+    params: {incidentId: "${seed:sentinel_incident_id}"}
+  - op: get_alert_list
+    params: {incidentId: "${seed:sentinel_incident_id}"}
+  - op: get_entities_list
+    params: {incidentId: "${seed:sentinel_incident_id}"}
+  - op: get_bookmarks_list
+    params: {incidentId: "${seed:sentinel_incident_id}"}
+  - op: update_incident
+    params: {incidentId: "${seed:sentinel_incident_id}", Severity: Low, Status: New, Title: "FortiSOAR live seed incident", labels: "lab-label"}
+  - op: get_all_incident_comments
+    params: {incidentId: "${seed:sentinel_incident_id}"}
+  - op: get_incident_comment
+    params: {incidentId: "${seed:sentinel_incident_id}", incidentcommentId: "${seed:sentinel_comment_id}"}
+  - op: update_incident_comment
+    id: update_incident_comment_not_author
+    params: {incidentId: "${seed:sentinel_incident_id}", incidentcommentId: "${seed:sentinel_comment_id}", message: "placeholder comment, edited"}
+    expect: error
+    expect_error: "created the comment"
+    note: "401: only the author of a comment may edit it; the seeded comment belongs to the seeding user"
+  - op: get_all_incident_relations
+    params: {incidentId: "${seed:sentinel_incident_id}"}
+  - op: get_incident_relations
+    params: {incidentId: "${seed:sentinel_incident_id}", relationName: "${seed:sentinel_relation_name}"}
+  - op: get_all_watchlist
+    params: {}
+  - op: get_watchlist
+    params: {watchlistAlias: "${seed:sentinel_watchlist_alias}"}
+  - op: update_watchlist
+    params: {watchlistAlias: "${seed:sentinel_watchlist_alias}", displayName: "FortiSOAR live seed watchlist", itemsSearchKey: Account, provider: Microsoft, source: "Local file", description: "placeholder watchlist"}
+  - op: get_all_watchlist_items
+    params: {watchlistAlias: "${seed:sentinel_watchlist_alias}"}
+  - op: get_watchlist_item
+    params: {watchlistAlias: "${seed:sentinel_watchlist_alias}", watchlistItemId: "${seed:sentinel_watchlist_item_id}"}
+  - op: update_watchlist_item
+    params: {watchlistAlias: "${seed:sentinel_watchlist_alias}", watchlistItemId: "${seed:sentinel_watchlist_item_id}", itemsKeyValue: {Account: "svc-example@example.com", Team: lab}}
+  - op: get_all_threat_intelligence_indicators
+    params: {$top: 5}
+  - op: execute_api_request
+    params: {path: "${seed:sentinel_incident_path}", method: GET}
+    note: "the incident through the generic pass-through"
+  - op: get_incident
+    id: get_incident_missing
+    params: {incidentId: "00000000-0000-0000-0000-000000000000"}
+    expect: error
+    expect_error: "404"
+    note: "404 is an expected refusal"
+  - op: get_incident_list
+    id: get_incident_list_bad_orderby
+    params: {$orderby: "not a valid orderby((("}
+    expect: error
+    expect_error: "400"
+    note: "400 is an expected refusal"
+  - op: get_watchlist
+    id: get_watchlist_missing
+    params: {watchlistAlias: "00000000-0000-0000-0000-000000000000"}
+    expect: error
+    expect_error: "404"
+  - op: get_all_threat_intelligence_indicators
+    id: get_all_threat_intelligence_indicators_bad_filter
+    params: {$filter: "not a valid filter((("}
+    expect: error
+    expect_error: "400"
+  - op: execute_api_request
+    id: execute_api_request_missing_incident
+    params: {path: "${seed:sentinel_scope_path}/incidents/00000000-0000-0000-0000-000000000000", method: GET}
+    expect: error
+    expect_error: "404"
+  - op: execute_api_request
+    id: execute_api_request_role_assignments
+    params: {path: "/providers/Microsoft.Authorization/roleAssignments", method: GET, api_version: "2022-04-01"}
+    expect: error
+    expect_error: "403"
+    note: "403: the workspace-scoped app holds no tenant-level role"
+branches:
+  - name: triage_not_found
+    playbook: "Sentinel Incident Triage"
+    collection: "Sample - Microsoft Sentinel v2 - 2.0.0"
+    env: {incident_id: "00000000-0000-0000-0000-000000000000", action: triage}
+    expect_step: "Mark Not Found"
+    expect_status: "finished with error"
+    note: "Get Incident has ignore_errors: the run finishes with an error and routes to Mark Not Found"
+    expect_outcome: not_found
+  - name: triage_low_without_bookmarks
+    playbook: "Sentinel Incident Triage"
+    collection: "Sample - Microsoft Sentinel v2 - 2.0.0"
+    before:
+      - {op: update_incident, id: triage_reset_incident, params: {incidentId: "${seed:sentinel_incident_id}", Severity: Low, Status: New, Title: "FortiSOAR live seed incident"}}
+      - {op: delete_incident_relation, id: triage_unlink_bookmark, params: {incidentId: "${seed:sentinel_incident_id}", relationName: "${seed:sentinel_relation_name}"}}
+    env: {incident_id: "${seed:sentinel_incident_id}", action: triage, comment: "Triaged by the live test", classification: Undetermined}
+    expect_step: "Comment Without Bookmarks"
+    expect_outcome: triaged_without_bookmarks
+  - name: close_incident
+    playbook: "Sentinel Incident Triage"
+    collection: "Sample - Microsoft Sentinel v2 - 2.0.0"
+    before:
+      - {op: update_incident, id: close_reset_incident, params: {incidentId: "${seed:sentinel_incident_id}", Severity: Low, Status: New, Title: "FortiSOAR live seed incident"}}
+    env: {incident_id: "${seed:sentinel_incident_id}", action: close, comment: "Closed by the live test", classification: FalsePositive}
+    expect_step: "Mark Closed"
+    expect_outcome: closed
+  - name: escalate_with_bookmark
+    playbook: "Sentinel Incident Triage"
+    collection: "Sample - Microsoft Sentinel v2 - 2.0.0"
+    before:
+      - {op: update_incident, id: escalate_reset_incident, params: {incidentId: "${seed:sentinel_incident_id}", Severity: High, Status: New, Title: "FortiSOAR live seed incident"}}
+      - {op: delete_incident_relation, id: escalate_clear_relation, params: {incidentId: "${seed:sentinel_incident_id}", relationName: "${seed:sentinel_relation_name}"}}
+      - {op: update_incident_relations, id: escalate_link_bookmark, params: {incidentId: "${seed:sentinel_incident_id}", relationName: "${seed:sentinel_relation_name}", resourceId: "${seed:sentinel_bookmark_resource_path}"}}
+    env: {incident_id: "${seed:sentinel_incident_id}", action: triage, comment: "Escalated by the live test", classification: Undetermined}
+    expect_step: "Comment With Bookmarks"
+    expect_outcome: escalated_with_bookmarks
+not_live_testable:
+  - item: "401 under a configuration with a wrong client secret"
+    reason: "needs a second configuration on the box; tools/capture_sentinel.py captures the 401 with a wrong secret in memory"
+  - item: "create and delete of incident comments, incident relations, watchlists and threat intelligence indicators"
+    reason: "the object id is created per run and is chained into later calls, and a fixed-name create fails once the object exists; tools/capture_sentinel.py covers the chain"
+  - item: "update_incident_relations on an existing relation name"
+    reason: "Azure refuses a PUT over an existing relation name (409); the escalate branch uses it after a delete. The 409 is captured by tools/capture_sentinel.py"
+  - item: "HTTP 429 from Azure"
+    reason: "throttling cannot be provoked on demand; the 429 mock is synthetic"

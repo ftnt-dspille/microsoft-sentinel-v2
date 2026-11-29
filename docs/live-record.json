@@ -1,0 +1,289 @@
+{
+  "connector": "microsoft-sentinel-v2",
+  "version": "2.0.0",
+  "ops_total": 31,
+  "ops": [
+    {
+      "op": "get_incident_list",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": "incident list",
+      "ref": "op:1"
+    },
+    {
+      "op": "get_incident",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:2"
+    },
+    {
+      "op": "get_alert_list",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:3"
+    },
+    {
+      "op": "get_entities_list",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:4"
+    },
+    {
+      "op": "get_bookmarks_list",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:5"
+    },
+    {
+      "op": "update_incident",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:6"
+    },
+    {
+      "op": "get_all_incident_comments",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:7"
+    },
+    {
+      "op": "get_incident_comment",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:8"
+    },
+    {
+      "op": "update_incident_comment",
+      "version": "2.0.0",
+      "status": "expected-error",
+      "note": "401: only the author of a comment may edit it; the seeded comment belongs to the seeding user",
+      "ref": "op:9",
+      "id": "update_incident_comment_not_author"
+    },
+    {
+      "op": "get_all_incident_relations",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:10"
+    },
+    {
+      "op": "get_incident_relations",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:11"
+    },
+    {
+      "op": "get_all_watchlist",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:12"
+    },
+    {
+      "op": "get_watchlist",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:13"
+    },
+    {
+      "op": "update_watchlist",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:14"
+    },
+    {
+      "op": "get_all_watchlist_items",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:15"
+    },
+    {
+      "op": "get_watchlist_item",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:16"
+    },
+    {
+      "op": "update_watchlist_item",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:17"
+    },
+    {
+      "op": "get_all_threat_intelligence_indicators",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:18"
+    },
+    {
+      "op": "execute_api_request",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": "the incident through the generic pass-through",
+      "ref": "op:19"
+    },
+    {
+      "op": "get_incident",
+      "version": "2.0.0",
+      "status": "expected-error",
+      "note": "404 is an expected refusal",
+      "ref": "op:20",
+      "id": "get_incident_missing"
+    },
+    {
+      "op": "get_incident_list",
+      "version": "2.0.0",
+      "status": "expected-error",
+      "note": "400 is an expected refusal",
+      "ref": "op:21",
+      "id": "get_incident_list_bad_orderby"
+    },
+    {
+      "op": "get_watchlist",
+      "version": "2.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:22",
+      "id": "get_watchlist_missing"
+    },
+    {
+      "op": "get_all_threat_intelligence_indicators",
+      "version": "2.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:23",
+      "id": "get_all_threat_intelligence_indicators_bad_filter"
+    },
+    {
+      "op": "execute_api_request",
+      "version": "2.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:24",
+      "id": "execute_api_request_missing_incident"
+    },
+    {
+      "op": "execute_api_request",
+      "version": "2.0.0",
+      "status": "expected-error",
+      "note": "403: the workspace-scoped app holds no tenant-level role",
+      "ref": "op:25",
+      "id": "execute_api_request_role_assignments"
+    },
+    {
+      "op": "update_incident",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:26",
+      "id": "triage_reset_incident"
+    },
+    {
+      "op": "delete_incident_relation",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:27",
+      "id": "triage_unlink_bookmark"
+    },
+    {
+      "op": "update_incident",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:28",
+      "id": "close_reset_incident"
+    },
+    {
+      "op": "update_incident",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:29",
+      "id": "escalate_reset_incident"
+    },
+    {
+      "op": "delete_incident_relation",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:30",
+      "id": "escalate_clear_relation"
+    },
+    {
+      "op": "update_incident_relations",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:31",
+      "id": "escalate_link_bookmark"
+    }
+  ],
+  "branches": [
+    {
+      "branch": "triage_not_found",
+      "version": "2.0.0",
+      "status": "finished with error",
+      "expected_outcome": "not_found",
+      "result": "live",
+      "ref": "run:1"
+    },
+    {
+      "branch": "triage_low_without_bookmarks",
+      "version": "2.0.0",
+      "status": "finished",
+      "expected_outcome": "triaged_without_bookmarks",
+      "result": "live",
+      "ref": "run:2"
+    },
+    {
+      "branch": "close_incident",
+      "version": "2.0.0",
+      "status": "finished",
+      "expected_outcome": "closed",
+      "result": "live",
+      "ref": "run:3"
+    },
+    {
+      "branch": "escalate_with_bookmark",
+      "version": "2.0.0",
+      "status": "finished",
+      "expected_outcome": "escalated_with_bookmarks",
+      "result": "live",
+      "ref": "run:4"
+    }
+  ],
+  "not_live_testable": [
+    {
+      "item": "401 under a configuration with a wrong client secret",
+      "reason": "needs a second configuration on the box; tools/capture_sentinel.py captures the 401 with a wrong secret in memory"
+    },
+    {
+      "item": "create and delete of incident comments, incident relations, watchlists and threat intelligence indicators",
+      "reason": "the object id is created per run and is chained into later calls, and a fixed-name create fails once the object exists; tools/capture_sentinel.py covers the chain"
+    },
+    {
+      "item": "update_incident_relations on an existing relation name",
+      "reason": "Azure refuses a PUT over an existing relation name (409); the escalate branch uses it after a delete. The 409 is captured by tools/capture_sentinel.py"
+    },
+    {
+      "item": "HTTP 429 from Azure",
+      "reason": "throttling cannot be provoked on demand; the 429 mock is synthetic"
+    }
+  ]
+}

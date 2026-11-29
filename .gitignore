@@ -5,3 +5,6 @@ dist/
 tests/.env
 .pytest_cache/
 .venv/
+scratch/
+.cache/
+.coverage
