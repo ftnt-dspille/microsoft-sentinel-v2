@@ -1,0 +1,17 @@
+{
+  "etag": "\"00000000-0000-0000-0000-000000000021\"",
+  "id": "/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/contoso-sentinel/providers/Microsoft.SecurityInsights/Incidents/00000000-0000-0000-0000-000000000015/Comments/00000000-0000-0000-0000-000000000022",
+  "name": "00000000-0000-0000-0000-000000000022",
+  "properties": {
+    "author": {
+      "email": null,
+      "name": "Comment created from external application - fortisoar-lab",
+      "objectId": "00000000-0000-0000-0000-000000000003",
+      "userPrincipalName": null
+    },
+    "createdTimeUtc": "2026-01-01T00:00:00Z",
+    "lastModifiedTimeUtc": "2026-01-01T00:00:00Z",
+    "message": "lab comment"
+  },
+  "type": "Microsoft.SecurityInsights/Incidents/Comments"
+}

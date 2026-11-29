@@ -1,0 +1,41 @@
+{
+  "body": {
+    "etag": "\"00000000-0000-0000-0000-000000000027\"",
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/contoso-sentinel/providers/Microsoft.SecurityInsights/Incidents/00000000-0000-0000-0000-000000000015",
+    "name": "00000000-0000-0000-0000-000000000015",
+    "properties": {
+      "additionalData": {
+        "alertProductNames": [],
+        "alertsCount": 0,
+        "bookmarksCount": 1,
+        "commentsCount": 1,
+        "tactics": [],
+        "techniques": []
+      },
+      "createdTimeUtc": "2026-01-01T00:00:00Z",
+      "incidentNumber": 3,
+      "incidentUrl": "https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/contoso-sentinel/providers/Microsoft.SecurityInsights/Incidents/00000000-0000-0000-0000-000000000015",
+      "labels": [
+        {
+          "labelName": "lab-label",
+          "labelType": "User"
+        }
+      ],
+      "lastModifiedTimeUtc": "2026-01-01T00:00:00Z",
+      "owner": {
+        "assignedTo": null,
+        "email": null,
+        "objectId": null,
+        "ownerType": null,
+        "userPrincipalName": null
+      },
+      "providerIncidentId": "3",
+      "providerName": "Azure Sentinel",
+      "relatedAnalyticRuleIds": [],
+      "severity": "Medium",
+      "status": "Active",
+      "title": "Sentinel v2 lab incident"
+    },
+    "type": "Microsoft.SecurityInsights/Incidents"
+  }
+}

@@ -1,0 +1,702 @@
+{
+  "type": "workflow_collections",
+  "macros": [],
+  "exported_tags": [
+    "Microsoft",
+    "microsoft-sentinel-v2",
+    "sentinel"
+  ],
+  "data": [
+    {
+      "@type": "WorkflowCollection",
+      "name": "Sample - Microsoft Sentinel v2 - 2.0.0",
+      "description": "Use-case playbooks for the \"Microsoft Sentinel\" v2 connector: triage a Sentinel incident (escalate high severity, comment on every path, note linked bookmarks) or close it with a classification. Clone these into your own collection before editing; the sample collection is replaced on connector upgrade.",
+      "visible": true,
+      "image": null,
+      "uuid": "86775773-d884-5f65-aaab-a406195df427",
+      "recordTags": [
+        "microsoft-sentinel-v2",
+        "Microsoft",
+        "sentinel"
+      ],
+      "workflows": [
+        {
+          "@type": "Workflow",
+          "name": "Sentinel Incident Triage",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Reads a Sentinel incident and acts on it. action=triage (default): an incident that is not found ends as not_found; a found incident is set to Active (High severity also gets the label escalated), and a comment records whether bookmarks are linked to it. action=close: the incident is closed with the classification and comment given.\nInputs: incident_id (required), action (triage or close, default triage), comment (default \"Triaged by FortiSOAR\"), classification (Undetermined, TruePositive, BenignPositive or FalsePositive; used on close, default Undetermined). Outcomes: triaged, escalated, closed, not_found.",
+          "isActive": true,
+          "debug": true,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "incident_id",
+            "action",
+            "comment",
+            "classification"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1795969483,
+          "collection": "/api/3/workflow_collections/86775773-d884-5f65-aaab-a406195df427",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/d165fa7d-0014-5fbb-bfa0-83fec65c3874",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "incident_id",
+                    "type": "string",
+                    "label": "Incident ID"
+                  },
+                  {
+                    "name": "action",
+                    "type": "string",
+                    "label": "Action"
+                  },
+                  {
+                    "name": "comment",
+                    "type": "string",
+                    "label": "Comment"
+                  },
+                  {
+                    "name": "classification",
+                    "type": "string",
+                    "label": "Classification"
+                  }
+                ],
+                "title": "Run Sentinel Incident Triage",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "f9269654-6828-5c0f-b822-b6186a901c1d",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "incident_id": "{{vars.request.data[\"incident_id\"]}}",
+                      "action": "{{vars.request.data[\"action\"]}}",
+                      "comment": "{{vars.request.data[\"comment\"]}}",
+                      "classification": "{{vars.request.data[\"classification\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "d165fa7d-0014-5fbb-bfa0-83fec65c3874"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Resolve Inputs",
+              "description": null,
+              "arguments": {
+                "incident_id": "{{ vars.input.params.incident_id }}",
+                "action": "{{ vars.input.params.action | default('triage', true) }}",
+                "comment": "{{ vars.input.params.comment | default('Triaged by FortiSOAR', true) }}",
+                "classification": "{{ vars.input.params.classification | default('Undetermined', true) }}"
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "133df18c-733f-5ace-94f5-50d1ac7040e8"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Incident",
+              "description": null,
+              "arguments": {
+                "ignore_errors": true,
+                "connector": "microsoft-sentinel-v2",
+                "operation": "get_incident",
+                "config": "528b8f24-5be8-4238-b856-6499f2dc5dfa",
+                "params": {
+                  "incidentId": "{{ vars.incident_id }}"
+                },
+                "version": "2.0.0",
+                "name": "Microsoft Sentinel",
+                "operationTitle": "Get Incident Details",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "c4d56cc1-3dd4-5d88-be39-145b64f7ff59"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Incident Found",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "Incident was read",
+                    "condition": "{{ vars.steps.Get_Incident.data.properties is defined }}",
+                    "step_iri": "/api/3/workflow_steps/0515210d-f0f1-5858-94c4-5fa28730eac6",
+                    "step_name": "Check Action"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/374876ac-8d16-543d-9a73-48ce2a5a18a7",
+                    "step_name": "Mark Not Found"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "c0a5223e-c449-55af-8470-c3b61619eed7"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Check Action",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "Close requested",
+                    "condition": "{{ vars.action == 'close' }}",
+                    "step_iri": "/api/3/workflow_steps/d0de665f-8e86-5bf5-829d-6448ddbec35c",
+                    "step_name": "Close Incident"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/48be1a71-ad5e-52a6-89e9-1a164ac68930",
+                    "step_name": "Check Severity"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "640",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "0515210d-f0f1-5858-94c4-5fa28730eac6"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Check Severity",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "High severity",
+                    "condition": "{{ vars.steps.Get_Incident.data.properties.severity == 'High' }}",
+                    "step_iri": "/api/3/workflow_steps/9dfb2a3e-4aca-5934-989a-83548717948d",
+                    "step_name": "Escalate Incident"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/6b699530-6c3e-538c-94ac-8ce7c1ce6a26",
+                    "step_name": "Set Active"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "770",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "48be1a71-ad5e-52a6-89e9-1a164ac68930"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Escalate Incident",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-sentinel-v2",
+                "operation": "update_incident",
+                "config": "528b8f24-5be8-4238-b856-6499f2dc5dfa",
+                "params": {
+                  "incidentId": "{{ vars.incident_id }}",
+                  "Severity": "High",
+                  "Status": "Active",
+                  "Title": "{{ vars.steps.Get_Incident.data.properties.title }}",
+                  "labels": "escalated"
+                },
+                "version": "2.0.0",
+                "name": "Microsoft Sentinel",
+                "operationTitle": "Update Incident",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "900",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "9dfb2a3e-4aca-5934-989a-83548717948d"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Set Active",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-sentinel-v2",
+                "operation": "update_incident",
+                "config": "528b8f24-5be8-4238-b856-6499f2dc5dfa",
+                "params": {
+                  "incidentId": "{{ vars.incident_id }}",
+                  "Severity": "{{ vars.steps.Get_Incident.data.properties.severity }}",
+                  "Status": "Active",
+                  "Title": "{{ vars.steps.Get_Incident.data.properties.title }}"
+                },
+                "version": "2.0.0",
+                "name": "Microsoft Sentinel",
+                "operationTitle": "Update Incident",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "900",
+              "left": "880",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "6b699530-6c3e-538c-94ac-8ce7c1ce6a26"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Get Bookmarks",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-sentinel-v2",
+                "operation": "get_bookmarks_list",
+                "config": "528b8f24-5be8-4238-b856-6499f2dc5dfa",
+                "params": {
+                  "incidentId": "{{ vars.incident_id }}"
+                },
+                "version": "2.0.0",
+                "name": "Microsoft Sentinel",
+                "operationTitle": "Get Incident Bookmarks List",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1030",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "0c768d7a-f313-55a6-b93c-aa567dcc9523"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Has Bookmarks",
+              "description": null,
+              "arguments": {
+                "conditions": [
+                  {
+                    "option": "Bookmarks linked",
+                    "condition": "{{ vars.steps.Get_Bookmarks.data.value | length > 0 }}",
+                    "step_iri": "/api/3/workflow_steps/4967d867-add1-5739-b1a7-b0cd80d83c39",
+                    "step_name": "Comment With Bookmarks"
+                  },
+                  {
+                    "option": "Else",
+                    "default": true,
+                    "step_iri": "/api/3/workflow_steps/93d7eec6-1069-5dc7-ba4a-a73d222b3095",
+                    "step_name": "Comment Without Bookmarks"
+                  }
+                ]
+              },
+              "status": null,
+              "top": "1160",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
+              "group": null,
+              "uuid": "6171196c-a050-5dcd-82df-67681061cc10"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Comment With Bookmarks",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-sentinel-v2",
+                "operation": "create_incident_comment",
+                "config": "528b8f24-5be8-4238-b856-6499f2dc5dfa",
+                "params": {
+                  "incidentId": "{{ vars.incident_id }}",
+                  "message": "{{ vars.comment }}. Linked bookmarks: {{ vars.steps.Get_Bookmarks.data.value | length }}."
+                },
+                "version": "2.0.0",
+                "name": "Microsoft Sentinel",
+                "operationTitle": "Create Incident Comment",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1290",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "4967d867-add1-5739-b1a7-b0cd80d83c39"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Comment Without Bookmarks",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-sentinel-v2",
+                "operation": "create_incident_comment",
+                "config": "528b8f24-5be8-4238-b856-6499f2dc5dfa",
+                "params": {
+                  "incidentId": "{{ vars.incident_id }}",
+                  "message": "{{ vars.comment }}. No bookmarks linked."
+                },
+                "version": "2.0.0",
+                "name": "Microsoft Sentinel",
+                "operationTitle": "Create Incident Comment",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1290",
+              "left": "880",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "93d7eec6-1069-5dc7-ba4a-a73d222b3095"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Mark Escalated Or Triaged",
+              "description": null,
+              "arguments": {
+                "outcome": "{{ 'escalated' if vars.steps.Get_Incident.data.properties.severity == 'High' else 'triaged' }}"
+              },
+              "status": null,
+              "top": "1420",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "4c1d424d-6108-5eb5-bdcd-3b28493aeece"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Close Incident",
+              "description": null,
+              "arguments": {
+                "connector": "microsoft-sentinel-v2",
+                "operation": "update_incident",
+                "config": "528b8f24-5be8-4238-b856-6499f2dc5dfa",
+                "params": {
+                  "incidentId": "{{ vars.incident_id }}",
+                  "Severity": "{{ vars.steps.Get_Incident.data.properties.severity }}",
+                  "Status": "Closed",
+                  "Title": "{{ vars.steps.Get_Incident.data.properties.title }}",
+                  "Comment": "{{ vars.comment }}",
+                  "classification": "{{ vars.classification }}",
+                  "reason": "{{ 'SuspiciousActivity' if vars.classification == 'TruePositive' else ('SuspiciousButExpected' if vars.classification == 'BenignPositive' else 'InaccurateData') }}"
+                },
+                "version": "2.0.0",
+                "name": "Microsoft Sentinel",
+                "operationTitle": "Update Incident",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "770",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "d0de665f-8e86-5bf5-829d-6448ddbec35c"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Mark Closed",
+              "description": null,
+              "arguments": {
+                "outcome": "closed"
+              },
+              "status": null,
+              "top": "900",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "ec4e89ab-0763-5c64-b894-198deb72f4de"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Mark Not Found",
+              "description": null,
+              "arguments": {
+                "outcome": "not_found"
+              },
+              "status": null,
+              "top": "640",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "374876ac-8d16-543d-9a73-48ce2a5a18a7"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End Triage",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.3",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "1550",
+              "left": "540",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "1adc0af0-5f61-5b67-b270-dcc674e0eeb0"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Resolve Inputs",
+              "targetStep": "/api/3/workflow_steps/133df18c-733f-5ace-94f5-50d1ac7040e8",
+              "sourceStep": "/api/3/workflow_steps/d165fa7d-0014-5fbb-bfa0-83fec65c3874",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "44a59c86-811c-5558-bed6-edd7591cb33b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Resolve Inputs -> Get Incident",
+              "targetStep": "/api/3/workflow_steps/c4d56cc1-3dd4-5d88-be39-145b64f7ff59",
+              "sourceStep": "/api/3/workflow_steps/133df18c-733f-5ace-94f5-50d1ac7040e8",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "27b22e95-9aae-5129-85d8-9d0b542aab30"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get Incident -> Incident Found",
+              "targetStep": "/api/3/workflow_steps/c0a5223e-c449-55af-8470-c3b61619eed7",
+              "sourceStep": "/api/3/workflow_steps/c4d56cc1-3dd4-5d88-be39-145b64f7ff59",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "0af32d2b-6698-5cf6-8cae-d658f03b7b7b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Incident Found -> Check Action",
+              "targetStep": "/api/3/workflow_steps/0515210d-f0f1-5858-94c4-5fa28730eac6",
+              "sourceStep": "/api/3/workflow_steps/c0a5223e-c449-55af-8470-c3b61619eed7",
+              "label": "Incident was read",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "703a09ad-e128-52ee-9612-4822789281a0"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Incident Found -> Mark Not Found",
+              "targetStep": "/api/3/workflow_steps/374876ac-8d16-543d-9a73-48ce2a5a18a7",
+              "sourceStep": "/api/3/workflow_steps/c0a5223e-c449-55af-8470-c3b61619eed7",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "84d6bb43-12f6-509a-9590-2fe0387da26a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Check Action -> Close Incident",
+              "targetStep": "/api/3/workflow_steps/d0de665f-8e86-5bf5-829d-6448ddbec35c",
+              "sourceStep": "/api/3/workflow_steps/0515210d-f0f1-5858-94c4-5fa28730eac6",
+              "label": "Close requested",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c8352764-297d-5ba5-acf3-2438850beba6"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Check Action -> Check Severity",
+              "targetStep": "/api/3/workflow_steps/48be1a71-ad5e-52a6-89e9-1a164ac68930",
+              "sourceStep": "/api/3/workflow_steps/0515210d-f0f1-5858-94c4-5fa28730eac6",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "19cac40c-aa8d-58b9-a0d1-a964ebbe7f4e"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Check Severity -> Escalate Incident",
+              "targetStep": "/api/3/workflow_steps/9dfb2a3e-4aca-5934-989a-83548717948d",
+              "sourceStep": "/api/3/workflow_steps/48be1a71-ad5e-52a6-89e9-1a164ac68930",
+              "label": "High severity",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "fae27a30-f7a1-5d45-8963-bfa1ddafeb18"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Check Severity -> Set Active",
+              "targetStep": "/api/3/workflow_steps/6b699530-6c3e-538c-94ac-8ce7c1ce6a26",
+              "sourceStep": "/api/3/workflow_steps/48be1a71-ad5e-52a6-89e9-1a164ac68930",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "20df5851-c62d-52b2-ad1f-48c38949129e"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Escalate Incident -> Get Bookmarks",
+              "targetStep": "/api/3/workflow_steps/0c768d7a-f313-55a6-b93c-aa567dcc9523",
+              "sourceStep": "/api/3/workflow_steps/9dfb2a3e-4aca-5934-989a-83548717948d",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "616a867e-4542-57c4-b0ae-2ba1f2826df5"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Set Active -> Get Bookmarks",
+              "targetStep": "/api/3/workflow_steps/0c768d7a-f313-55a6-b93c-aa567dcc9523",
+              "sourceStep": "/api/3/workflow_steps/6b699530-6c3e-538c-94ac-8ce7c1ce6a26",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "28c5f01d-a17a-5182-ac8d-19b9d1934c6e"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Get Bookmarks -> Has Bookmarks",
+              "targetStep": "/api/3/workflow_steps/6171196c-a050-5dcd-82df-67681061cc10",
+              "sourceStep": "/api/3/workflow_steps/0c768d7a-f313-55a6-b93c-aa567dcc9523",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "5ca4cfa4-37cc-566d-b540-05507da63ddd"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Has Bookmarks -> Comment With Bookmarks",
+              "targetStep": "/api/3/workflow_steps/4967d867-add1-5739-b1a7-b0cd80d83c39",
+              "sourceStep": "/api/3/workflow_steps/6171196c-a050-5dcd-82df-67681061cc10",
+              "label": "Bookmarks linked",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "706fb04a-a249-52bc-963f-733b8fa6d60a"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Has Bookmarks -> Comment Without Bookmarks",
+              "targetStep": "/api/3/workflow_steps/93d7eec6-1069-5dc7-ba4a-a73d222b3095",
+              "sourceStep": "/api/3/workflow_steps/6171196c-a050-5dcd-82df-67681061cc10",
+              "label": "Else",
+              "isExecuted": false,
+              "group": null,
+              "uuid": "c5107109-29b5-5c37-bd86-6c7d1a533705"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Comment With Bookmarks -> Mark Escalated Or Triaged",
+              "targetStep": "/api/3/workflow_steps/4c1d424d-6108-5eb5-bdcd-3b28493aeece",
+              "sourceStep": "/api/3/workflow_steps/4967d867-add1-5739-b1a7-b0cd80d83c39",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6cedcd23-3672-55d1-92ad-f9923969f17c"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Comment Without Bookmarks -> Mark Escalated Or Triaged",
+              "targetStep": "/api/3/workflow_steps/4c1d424d-6108-5eb5-bdcd-3b28493aeece",
+              "sourceStep": "/api/3/workflow_steps/93d7eec6-1069-5dc7-ba4a-a73d222b3095",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a5a13eb7-3441-5a99-bc9e-bf98e92140e9"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Mark Escalated Or Triaged -> End Triage",
+              "targetStep": "/api/3/workflow_steps/1adc0af0-5f61-5b67-b270-dcc674e0eeb0",
+              "sourceStep": "/api/3/workflow_steps/4c1d424d-6108-5eb5-bdcd-3b28493aeece",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "68413dbf-8f60-5ed0-b25d-18e529666918"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Close Incident -> Mark Closed",
+              "targetStep": "/api/3/workflow_steps/ec4e89ab-0763-5c64-b894-198deb72f4de",
+              "sourceStep": "/api/3/workflow_steps/d0de665f-8e86-5bf5-829d-6448ddbec35c",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "3a9604f6-6de5-5bdb-9c16-0f9c02aab489"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Mark Closed -> End Triage",
+              "targetStep": "/api/3/workflow_steps/1adc0af0-5f61-5b67-b270-dcc674e0eeb0",
+              "sourceStep": "/api/3/workflow_steps/ec4e89ab-0763-5c64-b894-198deb72f4de",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "2e4fd385-0c46-5dc2-9b59-b7d5c556c17b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Mark Not Found -> End Triage",
+              "targetStep": "/api/3/workflow_steps/1adc0af0-5f61-5b67-b270-dcc674e0eeb0",
+              "sourceStep": "/api/3/workflow_steps/374876ac-8d16-543d-9a73-48ce2a5a18a7",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "af252e35-ea50-5fb5-9b46-ca426b15bd30"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "624c65cc-e66d-5670-998d-ef45e88b26c5",
+          "owners": [],
+          "isPrivate": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "error": "HTTP 400 GET: BadRequest: Syntax error at position 11 in 'not a valid filter ((('.",
+  "operation": "get_all_threat_intelligence_indicators",
+  "source": "live"
+}

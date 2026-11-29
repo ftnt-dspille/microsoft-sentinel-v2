@@ -1,0 +1,5 @@
+{
+  "error": "HTTP 400 POST: BadRequest: Could not convert string to DateTime: not a date. Path 'properties.validFrom', line 1, position 212.",
+  "operation": "create_threat_intelligence_indicator",
+  "source": "live"
+}

@@ -1,0 +1,5 @@
+{
+  "error": "HTTP 404 PUT: 404: Resource '00000000-0000-0000-0000-000000000008' does not exist",
+  "operation": "update_watchlist_item",
+  "source": "live"
+}

@@ -1,0 +1,11 @@
+{
+  "etag": "\"00000000-0000-0000-0000-000000000027\"",
+  "id": "/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/contoso-sentinel/providers/Microsoft.SecurityInsights/Incidents/00000000-0000-0000-0000-000000000015/relations/00000000-0000-0000-0000-000000000025",
+  "name": "00000000-0000-0000-0000-000000000025",
+  "properties": {
+    "relatedResourceId": "/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/contoso-sentinel/providers/Microsoft.SecurityInsights/Bookmarks/00000000-0000-0000-0000-000000000026",
+    "relatedResourceName": "00000000-0000-0000-0000-000000000026",
+    "relatedResourceType": "Microsoft.SecurityInsights/Bookmarks"
+  },
+  "type": "Microsoft.SecurityInsights/Incidents/relations"
+}

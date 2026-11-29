@@ -1,0 +1,5 @@
+{
+  "error": "HTTP 404 POST: NotFound: Resource '00000000-0000-0000-0000-000000000001' does not exist",
+  "operation": "get_entities_list",
+  "source": "live"
+}

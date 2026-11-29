@@ -1,0 +1,6 @@
+{
+  "source": "synthetic",
+  "operation": "delete_incident_comment",
+  "error": "HTTP 404 DELETE: NotFound: Resource 'comment' does not exist",
+  "reason": "see fixtures/registry.py"
+}

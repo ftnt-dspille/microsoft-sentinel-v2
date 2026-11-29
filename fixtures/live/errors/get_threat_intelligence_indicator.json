@@ -1,0 +1,5 @@
+{
+  "error": "HTTP 404 GET: NotFound: Indicator '00000000-0000-0000-0000-000000000002' not found",
+  "operation": "get_threat_intelligence_indicator",
+  "source": "live"
+}

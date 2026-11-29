@@ -1,0 +1,6 @@
+{
+  "source": "synthetic",
+  "operation": "delete_incident_relation",
+  "error": "HTTP 404 DELETE: NotFound: Resource 'relation' does not exist",
+  "reason": "see fixtures/registry.py"
+}

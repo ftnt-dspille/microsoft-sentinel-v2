@@ -1,0 +1,41 @@
+{
+  "etag": "\"00000000-0000-0000-0000-000000000010\"",
+  "id": "/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/contoso-sentinel/providers/Microsoft.SecurityInsights/Watchlists/sentinel-v2-lab-watchlist",
+  "name": "sentinel-v2-lab-watchlist",
+  "properties": {
+    "created": "2026-01-01T00:00:00Z",
+    "createdBy": {
+      "name": "00000000-0000-0000-0000-000000000002",
+      "objectId": "00000000-0000-0000-0000-000000000003"
+    },
+    "description": "lab updated",
+    "displayName": "Lab watchlist",
+    "isDeleted": false,
+    "itemsSearchKey": "Account",
+    "labels": [],
+    "numberOfLinesToSkip": 0,
+    "provider": "Microsoft",
+    "sasUri": "",
+    "source": "Local file",
+    "tenantId": "00000000-0000-0000-0000-000000000002",
+    "updated": "2026-01-01T00:00:00Z",
+    "updatedBy": {
+      "name": "00000000-0000-0000-0000-000000000002",
+      "objectId": "00000000-0000-0000-0000-000000000003"
+    },
+    "watchlistAlias": "sentinel-v2-lab-watchlist",
+    "watchlistCategory": "General",
+    "watchlistId": "00000000-0000-0000-0000-000000000004",
+    "watchlistKind": "Regular",
+    "watchlistType": "watchlist"
+  },
+  "systemData": {
+    "createdAt": "2026-01-01T00:00:00Z",
+    "createdBy": "00000000-0000-0000-0000-000000000002",
+    "createdByType": "Application",
+    "lastModifiedAt": "2026-01-01T00:00:00Z",
+    "lastModifiedBy": "00000000-0000-0000-0000-000000000002",
+    "lastModifiedByType": "Application"
+  },
+  "type": "Microsoft.SecurityInsights/Watchlists"
+}

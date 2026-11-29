@@ -1,0 +1,6 @@
+{
+  "source": "synthetic",
+  "operation": "delete_threat_intelligence_indicator",
+  "error": "HTTP 404 DELETE: NotFound: Indicator 'indicator' not found",
+  "reason": "see fixtures/registry.py"
+}

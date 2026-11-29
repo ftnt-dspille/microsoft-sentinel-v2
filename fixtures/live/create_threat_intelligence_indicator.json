@@ -1,0 +1,41 @@
+{
+  "etag": "\"00000000-0000-0000-0000-000000000028\"",
+  "id": "/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/contoso-sentinel/providers/Microsoft.SecurityInsights/threatIntelligence/main/indicators/00000000-0000-0000-0000-000000000029",
+  "kind": "indicator",
+  "name": "00000000-0000-0000-0000-000000000029",
+  "properties": {
+    "confidence": 50,
+    "created": "2026-01-01T00:00:00Z",
+    "displayName": "Lab indicator",
+    "extensions": {
+      "sentinel-ext": {
+        "severity": null
+      }
+    },
+    "externalId": "indicator--00000000-0000-0000-0000-000000000030",
+    "labels": [
+      "lab"
+    ],
+    "lastUpdatedTimeUtc": "2026-01-01T00:00:00Z",
+    "parsedPattern": [
+      {
+        "patternTypeKey": "domain-name",
+        "patternTypeValues": [
+          {
+            "value": "example.com",
+            "valueType": "domain-name"
+          }
+        ]
+      }
+    ],
+    "pattern": "[domain-name:value = 'example.com']",
+    "patternType": "domain-name",
+    "source": "Microsoft Sentinel",
+    "threatIntelligenceTags": [
+      "lab"
+    ],
+    "validFrom": "2026-01-01T00:00:00Z",
+    "validUntil": "2026-01-01T00:00:00Z"
+  },
+  "type": "Microsoft.SecurityInsights/threatIntelligence/main/indicators"
+}

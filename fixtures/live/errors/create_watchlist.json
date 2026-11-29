@@ -1,0 +1,5 @@
+{
+  "error": "HTTP 400 PUT: 400: Watchlist alias is invalid. The last character has to be alphanumeric!",
+  "operation": "create_watchlist",
+  "source": "live"
+}

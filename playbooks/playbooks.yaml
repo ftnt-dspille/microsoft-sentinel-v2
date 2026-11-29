@@ -1,0 +1,192 @@
+# Use-case playbooks for the microsoft-sentinel-v2 connector (v2.0.0).
+#
+#   1. Sentinel Incident Triage   get_incident, then branches on the incident being found, the requested
+#                                 action (triage or close), the severity (High escalates) and the bookmarks
+#                                 linked to the incident; every triage path writes a comment, and the close
+#                                 path closes the incident with a classification and a comment.
+#
+# Live runs need the connector configured with an Entra ID app registration that holds Microsoft Sentinel
+# Contributor on the workspace. Build the JSON with: fsrpb compile --instance <instance> -o playbooks/playbooks.json playbooks/playbooks.yaml
+
+collection: Sample - Microsoft Sentinel v2 - 2.0.0
+description: >-
+  Use-case playbooks for the "Microsoft Sentinel" v2 connector: triage a Sentinel incident
+  (escalate high severity, comment on every path, note linked bookmarks) or close it with a
+  classification. Clone these into your own collection before editing; the sample collection is
+  replaced on connector upgrade.
+visible: true
+tags:
+  - microsoft-sentinel-v2
+  - Microsoft
+  - sentinel
+
+playbooks:
+
+  - name: Sentinel Incident Triage
+    description: >-
+      Reads a Sentinel incident and acts on it. action=triage (default): an incident that is not found
+      ends as not_found; a found incident is set to Active (High severity also gets the label
+      escalated), and a comment records whether bookmarks are linked to it. action=close: the incident
+      is closed with the classification and comment given.
+
+      Inputs: incident_id (required), action (triage or close, default triage), comment (default
+      "Triaged by FortiSOAR"), classification (Undetermined, TruePositive, BenignPositive or
+      FalsePositive; used on close, default Undetermined).
+      Outcomes: triaged, escalated, closed, not_found.
+    is_active: true
+    debug: true
+    parameters: [incident_id, action, comment, classification]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: Run Sentinel Incident Triage
+        inputVariables:
+          - {name: incident_id, type: string, label: Incident ID}
+          - {name: action, type: string, label: Action}
+          - {name: comment, type: string, label: Comment}
+          - {name: classification, type: string, label: Classification}
+        next: Resolve Inputs
+
+      - name: Resolve Inputs
+        type: set_variable
+        next: Get Incident
+        vars:
+          incident_id: "{{ vars.input.params.incident_id }}"
+          action: "{{ vars.input.params.action | default('triage', true) }}"
+          comment: "{{ vars.input.params.comment | default('Triaged by FortiSOAR', true) }}"
+          classification: "{{ vars.input.params.classification | default('Undetermined', true) }}"
+
+      - name: Get Incident
+        type: connector
+        ignore_errors: true
+        next: Incident Found
+        connector: microsoft-sentinel-v2
+        operation: get_incident
+        config: 'sentinel-v2-lab'
+        params:
+          incidentId: "{{ vars.incident_id }}"
+
+      - name: Incident Found
+        type: decision
+        conditions:
+          - display: Incident was read
+            when: "{{ vars.steps.Get_Incident.data.properties is defined }}"
+            next: Check Action
+        default: Mark Not Found
+
+      - name: Check Action
+        type: decision
+        conditions:
+          - display: Close requested
+            when: "{{ vars.action == 'close' }}"
+            next: Close Incident
+        default: Check Severity
+
+      - name: Check Severity
+        type: decision
+        conditions:
+          - display: High severity
+            when: "{{ vars.steps.Get_Incident.data.properties.severity == 'High' }}"
+            next: Escalate Incident
+        default: Set Active
+
+      - name: Escalate Incident
+        type: connector
+        next: Get Bookmarks
+        connector: microsoft-sentinel-v2
+        operation: update_incident
+        config: 'sentinel-v2-lab'
+        params:
+          incidentId: "{{ vars.incident_id }}"
+          Severity: High
+          Status: Active
+          Title: "{{ vars.steps.Get_Incident.data.properties.title }}"
+          labels: escalated
+
+      - name: Set Active
+        type: connector
+        next: Get Bookmarks
+        connector: microsoft-sentinel-v2
+        operation: update_incident
+        config: 'sentinel-v2-lab'
+        params:
+          incidentId: "{{ vars.incident_id }}"
+          Severity: "{{ vars.steps.Get_Incident.data.properties.severity }}"
+          Status: Active
+          Title: "{{ vars.steps.Get_Incident.data.properties.title }}"
+
+      - name: Get Bookmarks
+        type: connector
+        next: Has Bookmarks
+        connector: microsoft-sentinel-v2
+        operation: get_bookmarks_list
+        config: 'sentinel-v2-lab'
+        params:
+          incidentId: "{{ vars.incident_id }}"
+
+      - name: Has Bookmarks
+        type: decision
+        conditions:
+          - display: Bookmarks linked
+            when: "{{ vars.steps.Get_Bookmarks.data.value | length > 0 }}"
+            next: Comment With Bookmarks
+        default: Comment Without Bookmarks
+
+      - name: Comment With Bookmarks
+        type: connector
+        next: Mark Escalated Or Triaged
+        connector: microsoft-sentinel-v2
+        operation: create_incident_comment
+        config: 'sentinel-v2-lab'
+        params:
+          incidentId: "{{ vars.incident_id }}"
+          message: "{{ vars.comment }}. Linked bookmarks: {{ vars.steps.Get_Bookmarks.data.value | length }}."
+
+      - name: Comment Without Bookmarks
+        type: connector
+        next: Mark Escalated Or Triaged
+        connector: microsoft-sentinel-v2
+        operation: create_incident_comment
+        config: 'sentinel-v2-lab'
+        params:
+          incidentId: "{{ vars.incident_id }}"
+          message: "{{ vars.comment }}. No bookmarks linked."
+
+      - name: Mark Escalated Or Triaged
+        type: set_variable
+        next: End Triage
+        vars:
+          outcome: "{{ 'escalated' if vars.steps.Get_Incident.data.properties.severity == 'High' else 'triaged' }}"
+
+      - name: Close Incident
+        type: connector
+        next: Mark Closed
+        connector: microsoft-sentinel-v2
+        operation: update_incident
+        config: 'sentinel-v2-lab'
+        params:
+          incidentId: "{{ vars.incident_id }}"
+          Severity: "{{ vars.steps.Get_Incident.data.properties.severity }}"
+          Status: Closed
+          Title: "{{ vars.steps.Get_Incident.data.properties.title }}"
+          Comment: "{{ vars.comment }}"
+          classification: "{{ vars.classification }}"
+          reason: "{{ 'SuspiciousActivity' if vars.classification == 'TruePositive' else ('SuspiciousButExpected' if vars.classification == 'BenignPositive' else 'InaccurateData') }}"
+
+      - name: Mark Closed
+        type: set_variable
+        next: End Triage
+        vars:
+          outcome: closed
+
+      - name: Mark Not Found
+        type: set_variable
+        next: End Triage
+        vars:
+          outcome: not_found
+
+      - name: End Triage
+        type: end

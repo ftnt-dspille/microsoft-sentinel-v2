@@ -1,0 +1,5 @@
+{
+  "error": "HTTP 400 GET: 400: The input is not a valid Base-64 string as it contains a non-base 64 character, more than two padding characters, or an illegal character among the padding characters.",
+  "operation": "get_all_watchlist",
+  "source": "live"
+}

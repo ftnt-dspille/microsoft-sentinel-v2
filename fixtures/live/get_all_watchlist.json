@@ -1,0 +1,70 @@
+{
+  "value": [
+    {
+      "etag": "\"00000000-0000-0000-0000-000000000001\"",
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/contoso-sentinel/providers/Microsoft.SecurityInsights/Watchlists/sentinel-v2-lab-watchlist",
+      "name": "sentinel-v2-lab-watchlist",
+      "properties": {
+        "created": "2026-01-01T00:00:00Z",
+        "createdBy": {
+          "name": "00000000-0000-0000-0000-000000000002",
+          "objectId": "00000000-0000-0000-0000-000000000003"
+        },
+        "description": "lab",
+        "displayName": "Lab watchlist",
+        "isDeleted": false,
+        "itemsSearchKey": "Account",
+        "labels": [],
+        "numberOfLinesToSkip": 0,
+        "provider": "Microsoft",
+        "sasUri": "",
+        "source": "Local file",
+        "tenantId": "00000000-0000-0000-0000-000000000002",
+        "updated": "2026-01-01T00:00:00Z",
+        "updatedBy": {
+          "name": "00000000-0000-0000-0000-000000000002",
+          "objectId": "00000000-0000-0000-0000-000000000003"
+        },
+        "watchlistAlias": "sentinel-v2-lab-watchlist",
+        "watchlistCategory": "General",
+        "watchlistId": "00000000-0000-0000-0000-000000000004",
+        "watchlistKind": "Regular",
+        "watchlistType": "watchlist"
+      },
+      "type": "Microsoft.SecurityInsights/Watchlists"
+    },
+    {
+      "etag": "\"00000000-0000-0000-0000-000000000007\"",
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000002/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/contoso-sentinel/providers/Microsoft.SecurityInsights/Watchlists/00000000-0000-0000-0000-000000000008",
+      "name": "00000000-0000-0000-0000-000000000008",
+      "properties": {
+        "created": "2026-01-01T00:00:00Z",
+        "createdBy": {
+          "name": "00000000-0000-0000-0000-000000000002",
+          "objectId": "00000000-0000-0000-0000-000000000003"
+        },
+        "displayName": "x",
+        "isDeleted": false,
+        "itemsSearchKey": "Account",
+        "labels": [],
+        "numberOfLinesToSkip": 0,
+        "provider": "Microsoft",
+        "provisioningState": "Succeeded",
+        "sasUri": "",
+        "source": "Local file",
+        "tenantId": "00000000-0000-0000-0000-000000000002",
+        "updated": "2026-01-01T00:00:00Z",
+        "updatedBy": {
+          "name": "00000000-0000-0000-0000-000000000002",
+          "objectId": "00000000-0000-0000-0000-000000000003"
+        },
+        "watchlistAlias": "00000000-0000-0000-0000-000000000008",
+        "watchlistCategory": "General",
+        "watchlistId": "00000000-0000-0000-0000-000000000009",
+        "watchlistKind": "Regular",
+        "watchlistType": "watchlist"
+      },
+      "type": "Microsoft.SecurityInsights/Watchlists"
+    }
+  ]
+}

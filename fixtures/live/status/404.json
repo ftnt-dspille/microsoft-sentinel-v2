@@ -1,0 +1,6 @@
+{
+  "error": "HTTP 404 GET: NotFound: Resource '00000000-0000-0000-0000-000000000005' does not exist",
+  "operation": "get_incident",
+  "source": "live",
+  "status": 404
+}

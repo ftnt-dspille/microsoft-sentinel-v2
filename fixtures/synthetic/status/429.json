@@ -1,0 +1,6 @@
+{
+  "source": "synthetic",
+  "status": 429,
+  "error": "HTTP 429 GET: TooManyRequests: Too many requests. Retry after 30 seconds.",
+  "reason": "see fixtures/registry.py"
+}

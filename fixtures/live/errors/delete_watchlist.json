@@ -1,0 +1,5 @@
+{
+  "error": "HTTP 404 DELETE: 404: Resource '00000000-0000-0000-0000-000000000004' does not exist",
+  "operation": "delete_watchlist",
+  "source": "live"
+}
