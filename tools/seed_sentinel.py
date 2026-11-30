@@ -172,6 +172,8 @@ def main() -> int:
     seed = json.loads(SEED.read_text(encoding="utf-8")) if SEED.is_file() else {}
     seed.update(ids)
     seed["sentinel_watchlist_alias"] = MARKER_ALIAS
+    prior = json.loads(SEED.read_text(encoding="utf-8")) if SEED.is_file() else {}
+    seed["sentinel_scratch_watchlist_alias"] = prior.get("sentinel_scratch_watchlist_alias") or "soc-scratch-" + uuid.uuid4().hex[:8]
     seed["sentinel_scope_path"] = scope
     seed["sentinel_bookmark_resource_path"] = f"{scope}/bookmarks/{ids['sentinel_bookmark_id']}"
     seed["sentinel_incident_path"] = f"{scope}/incidents/{ids['sentinel_incident_id']}"

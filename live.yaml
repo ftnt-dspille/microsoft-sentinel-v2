@@ -32,7 +32,7 @@ ops:
     id: update_incident_comment_not_author
     params: {incidentId: "${seed:sentinel_incident_id}", incidentcommentId: "${seed:sentinel_comment_id}", message: "placeholder comment, edited"}
     expect: error
-    expect_error: "created the comment"
+    expect_error: {status: 400, contains: "Only the user that created the comment"}
     note: "401: only the author of a comment may edit it; the seeded comment belongs to the seeding user"
   - op: get_all_incident_relations
     params: {incidentId: "${seed:sentinel_incident_id}"}
@@ -50,6 +50,73 @@ ops:
     params: {watchlistAlias: "${seed:sentinel_watchlist_alias}", watchlistItemId: "${seed:sentinel_watchlist_item_id}"}
   - op: update_watchlist_item
     params: {watchlistAlias: "${seed:sentinel_watchlist_alias}", watchlistItemId: "${seed:sentinel_watchlist_item_id}", itemsKeyValue: {Account: "svc-example@example.com", Team: lab}}
+  - op: create_incident_comment
+    id: create_scratch_comment
+    params: {incidentId: "${seed:sentinel_incident_id}", message: "SOC Scratch comment (live)"}
+    save: {scratch_comment_id: name}
+    transport_retries: 0
+    note: "a comment this run creates; its id is saved for the read, edit and delete below"
+  - op: get_incident_comment
+    id: get_scratch_comment
+    params: {incidentId: "${seed:sentinel_incident_id}", incidentcommentId: "${saved:scratch_comment_id}"}
+    retry_seconds: 30
+  - op: update_incident_comment
+    id: update_scratch_comment
+    params: {incidentId: "${seed:sentinel_incident_id}", incidentcommentId: "${saved:scratch_comment_id}", message: "SOC Scratch comment (edited)"}
+    transport_retries: 0
+    note: "the connector's app created the comment, so it may edit it (the seeded comment is refused above)"
+  - op: delete_incident_comment
+    id: delete_scratch_comment
+    params: {incidentId: "${seed:sentinel_incident_id}", incidentcommentId: "${saved:scratch_comment_id}"}
+    transport_retries: 0
+  - op: get_incident_comment
+    id: get_scratch_comment_after_delete
+    params: {incidentId: "${seed:sentinel_incident_id}", incidentcommentId: "${saved:scratch_comment_id}"}
+    expect: error
+    expect_error: {status: 400, contains: "404"}
+    transport_retries: 0
+    note: "negative: the deleted comment is gone"
+  - op: create_watchlist
+    id: create_scratch_watchlist
+    params: {watchlistAlias: "${seed:sentinel_scratch_watchlist_alias}", displayName: "SOC Scratch watchlist (live)", itemsSearchKey: Account, provider: Microsoft, source: "Local file", description: "created and deleted by the live test"}
+    transport_retries: 0
+    note: "a watchlist this run creates (per-seed alias, deleted below)"
+  - op: get_watchlist
+    id: get_scratch_watchlist
+    params: {watchlistAlias: "${seed:sentinel_scratch_watchlist_alias}"}
+    retry_seconds: 30
+  - op: create_watchlist_item
+    id: create_scratch_watchlist_item
+    params: {watchlistAlias: "${seed:sentinel_scratch_watchlist_alias}", itemsKeyValue: {Account: "soc-scratch@example.com"}}
+    save: {scratch_watchlist_item_id: name}
+    transport_retries: 0
+  - op: get_watchlist_item
+    id: get_scratch_watchlist_item
+    params: {watchlistAlias: "${seed:sentinel_scratch_watchlist_alias}", watchlistItemId: "${saved:scratch_watchlist_item_id}"}
+    retry_seconds: 30
+  - op: delete_watchlist_item
+    id: delete_scratch_watchlist_item
+    params: {watchlistAlias: "${seed:sentinel_scratch_watchlist_alias}", watchlistItemId: "${saved:scratch_watchlist_item_id}"}
+    transport_retries: 0
+  - op: delete_watchlist
+    id: delete_scratch_watchlist
+    params: {watchlistAlias: "${seed:sentinel_scratch_watchlist_alias}"}
+    transport_retries: 0
+  - op: get_watchlist
+    id: get_scratch_watchlist_after_delete
+    params: {watchlistAlias: "${seed:sentinel_scratch_watchlist_alias}"}
+    expect: error
+    expect_error: {status: 400, contains: "404"}
+    transport_retries: 0
+    note: "negative: the deleted watchlist is gone"
+  - op: get_incident_list
+    id: get_incident_list_bad_secret
+    config: "Microsoft Sentinel v2 Bad Secret (lab)"
+    params: {}
+    expect: error
+    expect_error: {status: 400, contains: "Token request failed (HTTP 401)"}
+    transport_retries: 0
+    note: "non-default configuration with a wrong client secret: the token request is refused"
   - op: get_all_threat_intelligence_indicators
     params: {$top: 5}
   - op: execute_api_request
@@ -59,34 +126,34 @@ ops:
     id: get_incident_missing
     params: {incidentId: "00000000-0000-0000-0000-000000000000"}
     expect: error
-    expect_error: "404"
+    expect_error: {status: 400, contains: "HTTP 404 GET: NotFound"}
     note: "404 is an expected refusal"
   - op: get_incident_list
     id: get_incident_list_bad_orderby
     params: {$orderby: "not a valid orderby((("}
     expect: error
-    expect_error: "400"
+    expect_error: {status: 400, contains: "BadRequest"}
     note: "400 is an expected refusal"
   - op: get_watchlist
     id: get_watchlist_missing
     params: {watchlistAlias: "00000000-0000-0000-0000-000000000000"}
     expect: error
-    expect_error: "404"
+    expect_error: {status: 400, contains: "HTTP 404"}
   - op: get_all_threat_intelligence_indicators
     id: get_all_threat_intelligence_indicators_bad_filter
     params: {$filter: "not a valid filter((("}
     expect: error
-    expect_error: "400"
+    expect_error: {status: 400, contains: "BadRequest"}
   - op: execute_api_request
     id: execute_api_request_missing_incident
     params: {path: "${seed:sentinel_scope_path}/incidents/00000000-0000-0000-0000-000000000000", method: GET}
     expect: error
-    expect_error: "404"
+    expect_error: {status: 400, contains: "HTTP 404 GET: NotFound"}
   - op: execute_api_request
     id: execute_api_request_role_assignments
     params: {path: "/providers/Microsoft.Authorization/roleAssignments", method: GET, api_version: "2022-04-01"}
     expect: error
-    expect_error: "403"
+    expect_error: {status: 400, contains: "AuthorizationFailed"}
     note: "403: the workspace-scoped app holds no tenant-level role"
 branches:
   - name: triage_not_found
@@ -94,6 +161,7 @@ branches:
     collection: "Sample - Microsoft Sentinel v2 - 2.0.0"
     env: {incident_id: "00000000-0000-0000-0000-000000000000", action: triage}
     expect_step: "Mark Not Found"
+    expect_not_steps: ["Mark Closed", "Comment Without Bookmarks"]
     expect_status: "finished with error"
     note: "Get Incident has ignore_errors: the run finishes with an error and routes to Mark Not Found"
     expect_outcome: not_found
@@ -105,6 +173,7 @@ branches:
       - {op: delete_incident_relation, id: triage_unlink_bookmark, params: {incidentId: "${seed:sentinel_incident_id}", relationName: "${seed:sentinel_relation_name}"}}
     env: {incident_id: "${seed:sentinel_incident_id}", action: triage, comment: "Triaged by the live test", classification: Undetermined}
     expect_step: "Comment Without Bookmarks"
+    expect_not_steps: ["Comment With Bookmarks", "Mark Not Found"]
     expect_outcome: triaged_without_bookmarks
   - name: close_incident
     playbook: "Sentinel Incident Triage"
@@ -113,6 +182,7 @@ branches:
       - {op: update_incident, id: close_reset_incident, params: {incidentId: "${seed:sentinel_incident_id}", Severity: Low, Status: New, Title: "FortiSOAR live seed incident"}}
     env: {incident_id: "${seed:sentinel_incident_id}", action: close, comment: "Closed by the live test", classification: FalsePositive}
     expect_step: "Mark Closed"
+    expect_not_steps: ["Comment With Bookmarks", "Mark Not Found"]
     expect_outcome: closed
   - name: escalate_with_bookmark
     playbook: "Sentinel Incident Triage"
@@ -123,7 +193,14 @@ branches:
       - {op: update_incident_relations, id: escalate_link_bookmark, params: {incidentId: "${seed:sentinel_incident_id}", relationName: "${seed:sentinel_relation_name}", resourceId: "${seed:sentinel_bookmark_resource_path}"}}
     env: {incident_id: "${seed:sentinel_incident_id}", action: triage, comment: "Escalated by the live test", classification: Undetermined}
     expect_step: "Comment With Bookmarks"
+    expect_not_steps: ["Comment Without Bookmarks", "Mark Not Found"]
     expect_outcome: escalated_with_bookmarks
+teardown:
+  - op: delete_watchlist
+    id: teardown_scratch_watchlist
+    params: {watchlistAlias: "${seed:sentinel_scratch_watchlist_alias}"}
+    transport_retries: 0
+    note: "always runs: ARM answers success for a watchlist that existed and was deleted above (idempotent), so this is not expected to fail; a watchlist left by a failed step is deleted here"
 not_live_testable:
   - item: "401 under a configuration with a wrong client secret"
     reason: "needs a second configuration on the box; tools/capture_sentinel.py captures the 401 with a wrong secret in memory"

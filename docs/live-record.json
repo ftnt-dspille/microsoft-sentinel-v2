@@ -1,7 +1,7 @@
 {
   "connector": "microsoft-sentinel-v2",
   "version": "2.0.0",
-  "ops_total": 31,
+  "ops_total": 45,
   "ops": [
     {
       "op": "get_incident_list",
@@ -65,7 +65,9 @@
       "status": "expected-error",
       "note": "401: only the author of a comment may edit it; the seeded comment belongs to the seeding user",
       "ref": "op:9",
-      "id": "update_incident_comment_not_author"
+      "id": "update_incident_comment_not_author",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: HTTP 401 PUT: Unauthorized: Only the user that created the comment is allowed to edit it. Connector :: microsoft-sentinel-v2V2.0.0"
     },
     {
       "op": "get_all_incident_relations",
@@ -124,73 +126,195 @@
       "ref": "op:17"
     },
     {
+      "op": "create_incident_comment",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": "a comment this run creates; its id is saved for the read, edit and delete below",
+      "ref": "op:18",
+      "id": "create_scratch_comment"
+    },
+    {
+      "op": "get_incident_comment",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:19",
+      "id": "get_scratch_comment"
+    },
+    {
+      "op": "update_incident_comment",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": "the connector's app created the comment, so it may edit it (the seeded comment is refused above)",
+      "ref": "op:20",
+      "id": "update_scratch_comment"
+    },
+    {
+      "op": "delete_incident_comment",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:21",
+      "id": "delete_scratch_comment"
+    },
+    {
+      "op": "get_incident_comment",
+      "version": "2.0.0",
+      "status": "expected-error",
+      "note": "negative: the deleted comment is gone",
+      "ref": "op:22",
+      "id": "get_scratch_comment_after_delete",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: HTTP 404 GET: NotFound: Resource '<uuid>' does not exist Connector :: microsoft-sentinel-v2V2.0.0"
+    },
+    {
+      "op": "create_watchlist",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": "a watchlist this run creates (per-seed alias, deleted below)",
+      "ref": "op:23",
+      "id": "create_scratch_watchlist"
+    },
+    {
+      "op": "get_watchlist",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:24",
+      "id": "get_scratch_watchlist"
+    },
+    {
+      "op": "create_watchlist_item",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:25",
+      "id": "create_scratch_watchlist_item"
+    },
+    {
+      "op": "get_watchlist_item",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:26",
+      "id": "get_scratch_watchlist_item"
+    },
+    {
+      "op": "delete_watchlist_item",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:27",
+      "id": "delete_scratch_watchlist_item"
+    },
+    {
+      "op": "delete_watchlist",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:28",
+      "id": "delete_scratch_watchlist"
+    },
+    {
+      "op": "get_watchlist",
+      "version": "2.0.0",
+      "status": "expected-error",
+      "note": "negative: the deleted watchlist is gone",
+      "ref": "op:29",
+      "id": "get_scratch_watchlist_after_delete",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: HTTP 404 GET: 404: Resource 'soc-scratch-71b37be1' does not exist Connector :: microsoft-sentinel-v2V2.0.0"
+    },
+    {
+      "op": "get_incident_list",
+      "version": "2.0.0",
+      "status": "expected-error",
+      "note": "non-default configuration with a wrong client secret: the token request is refused",
+      "ref": "op:30",
+      "id": "get_incident_list_bad_secret",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Token request failed (HTTP 401): invalid_client: AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret..."
+    },
+    {
       "op": "get_all_threat_intelligence_indicators",
       "version": "2.0.0",
       "status": "ok",
       "note": null,
-      "ref": "op:18"
+      "ref": "op:31"
     },
     {
       "op": "execute_api_request",
       "version": "2.0.0",
       "status": "ok",
       "note": "the incident through the generic pass-through",
-      "ref": "op:19"
+      "ref": "op:32"
     },
     {
       "op": "get_incident",
       "version": "2.0.0",
       "status": "expected-error",
       "note": "404 is an expected refusal",
-      "ref": "op:20",
-      "id": "get_incident_missing"
+      "ref": "op:33",
+      "id": "get_incident_missing",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: HTTP 404 GET: NotFound: Resource '<uuid>' does not exist Connector :: microsoft-sentinel-v2V2.0.0"
     },
     {
       "op": "get_incident_list",
       "version": "2.0.0",
       "status": "expected-error",
       "note": "400 is an expected refusal",
-      "ref": "op:21",
-      "id": "get_incident_list_bad_orderby"
+      "ref": "op:34",
+      "id": "get_incident_list_bad_orderby",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: HTTP 400 GET: BadRequest: <host>: Syntax error at position 11 in 'not a valid orderby((('. Connector :: microsoft-sentinel-v2V2.0.0"
     },
     {
       "op": "get_watchlist",
       "version": "2.0.0",
       "status": "expected-error",
       "note": null,
-      "ref": "op:22",
-      "id": "get_watchlist_missing"
+      "ref": "op:35",
+      "id": "get_watchlist_missing",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: HTTP 404 GET: 404: Resource '<uuid>' does not exist Connector :: microsoft-sentinel-v2V2.0.0"
     },
     {
       "op": "get_all_threat_intelligence_indicators",
       "version": "2.0.0",
       "status": "expected-error",
       "note": null,
-      "ref": "op:23",
-      "id": "get_all_threat_intelligence_indicators_bad_filter"
+      "ref": "op:36",
+      "id": "get_all_threat_intelligence_indicators_bad_filter",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: HTTP 400 GET: BadRequest: Syntax error at position 11 in 'not a valid filter((('. Connector :: microsoft-sentinel-v2V2.0.0"
     },
     {
       "op": "execute_api_request",
       "version": "2.0.0",
       "status": "expected-error",
       "note": null,
-      "ref": "op:24",
-      "id": "execute_api_request_missing_incident"
+      "ref": "op:37",
+      "id": "execute_api_request_missing_incident",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: HTTP 404 GET: NotFound: Resource '<uuid>' does not exist Connector :: microsoft-sentinel-v2V2.0.0"
     },
     {
       "op": "execute_api_request",
       "version": "2.0.0",
       "status": "expected-error",
       "note": "403: the workspace-scoped app holds no tenant-level role",
-      "ref": "op:25",
-      "id": "execute_api_request_role_assignments"
+      "ref": "op:38",
+      "id": "execute_api_request_role_assignments",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: HTTP 403 GET: AuthorizationFailed: The client '<uuid>' with object id '<uuid>' does not have authorization to perform action '<host>/roleAssignments/read' over scope '/providers/<host>' or t..."
     },
     {
       "op": "update_incident",
       "version": "2.0.0",
       "status": "ok",
       "note": null,
-      "ref": "op:26",
+      "ref": "op:39",
       "id": "triage_reset_incident"
     },
     {
@@ -198,7 +322,7 @@
       "version": "2.0.0",
       "status": "ok",
       "note": null,
-      "ref": "op:27",
+      "ref": "op:40",
       "id": "triage_unlink_bookmark"
     },
     {
@@ -206,7 +330,7 @@
       "version": "2.0.0",
       "status": "ok",
       "note": null,
-      "ref": "op:28",
+      "ref": "op:41",
       "id": "close_reset_incident"
     },
     {
@@ -214,7 +338,7 @@
       "version": "2.0.0",
       "status": "ok",
       "note": null,
-      "ref": "op:29",
+      "ref": "op:42",
       "id": "escalate_reset_incident"
     },
     {
@@ -222,7 +346,7 @@
       "version": "2.0.0",
       "status": "ok",
       "note": null,
-      "ref": "op:30",
+      "ref": "op:43",
       "id": "escalate_clear_relation"
     },
     {
@@ -230,8 +354,16 @@
       "version": "2.0.0",
       "status": "ok",
       "note": null,
-      "ref": "op:31",
+      "ref": "op:44",
       "id": "escalate_link_bookmark"
+    },
+    {
+      "op": "delete_watchlist",
+      "version": "2.0.0",
+      "status": "ok",
+      "note": "always runs: ARM answers success for a watchlist that existed and was deleted above (idempotent), so this is not expected to fail; a watchlist left by a failed step is deleted here",
+      "ref": "op:45",
+      "id": "teardown_scratch_watchlist"
     }
   ],
   "branches": [
