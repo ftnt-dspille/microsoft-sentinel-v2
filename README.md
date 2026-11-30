@@ -49,6 +49,43 @@ Notes on Azure behaviour the operations expose:
 Sentinel Incident Triage: it reads the incident, escalates High severity, notes whether bookmarks are linked,
 and closes the incident with a classification when asked. Outcomes: triaged, escalated, closed, not_found.
 
+## Data ingestion
+
+`playbooks/ingestion.yaml` (source) and `playbooks/ingestion.json` (compiled, pinned to this connector's
+version, no box configuration IDs) hold the Data Ingestion Wizard chain: collection `Sample - Microsoft
+Sentinel - 2.0.0`, with three playbooks.
+
+- `>> Microsoft Sentinel > Init Macros` creates the last-pull-time macro when it is missing.
+- `> Microsoft Sentinel > Fetch` reads the watermark and calls `get_incident_list` with
+  `$filter=properties/lastModifiedTimeUtc ge <watermark>`, ordered by `lastModifiedTimeUtc`. A cold start reads
+  the backfill (7 days by default). A window that reaches Maximum Records Per Run (500) fails the run and does not
+  advance the watermark.
+- `Microsoft Sentinel > Ingest` returns a sample for the Data Mapping preview (`env_setup`), otherwise upserts one
+  FortiSOAR alert per incident, keyed on `sourceId` = the incident's ARM `name`. Severity maps from the
+  Sentinel severity (Informational becomes Low). State and status are set on create only, so an analyst's
+  triage survives a re-read. The watermark advances last, after the records are written.
+
+Regenerate the YAML with `tools/build_ingestion.py`, which uses the framework's
+`fsr_playbooks.ingestion_template` and swaps its REST stand-in Fetch step for the connector operation. Then
+`make ingestion INSTANCE=<alias>` compiles and pins the JSON. `tests/test_ingestion_pins.py` and
+`tests/test_ingestion_mapping.py` check the pins, the upsert and the Jinja (window, severity, sourceId).
+
+Set it up on a box with the wizard, which keeps the schedule disabled until someone enables it:
+
+```python
+client.connectors.ensure_ingestion("microsoft-sentinel-v2", config="<configuration-name>",
+                                   cron="*/15 * * * *", enabled=False)
+```
+
+`make ingestion-live INSTANCE=<alias>` runs the live proof (`tools/ingestion_live.py`): it deploys the sample,
+creates fresh test incidents, pulls twice (the second pull must fetch nothing new), edits an incident and sets an
+analyst status to confirm the alert updates in place, and runs the Data Mapping preview. Counts go to
+`scratch/ingestion-live.json` (gitignored). It leaves the schedule disabled.
+
+Known limit: the ingestion collection is a separate JSON file and is not merged into `playbooks/playbooks.json`,
+the file the connector bundle ships with its use-case collection. On a fresh box it is deployed separately for now
+(the live proof tool does this); merging it into the shipped collection is open.
+
 ## Setting up a test environment
 
 Use placeholders in any shared notes; keep real identifiers in local, gitignored files.

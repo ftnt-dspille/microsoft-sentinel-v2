@@ -6,6 +6,8 @@
 #                                              SENTINEL_DCE_NAME, SENTINEL_DCR_NAME and the signed-in az CLI)
 #   make live INSTANCE=<alias>                 live run on one box (instance is required)
 #   make warm INSTANCE=<alias>                 warms the reference catalog copy the playbook compile reads
+#   make ingestion INSTANCE=<alias>            regenerates playbooks/ingestion.yaml and compiles + pins playbooks/ingestion.json
+#   make ingestion-live INSTANCE=<alias>       live proof of the ingestion playbooks (writes scratch/ingestion-live.json)
 # Credentials stay in the box's configuration; an envrun file (LIVE_ENV) can carry the seed inputs.
 #   make live INSTANCE=<alias> LIVE_ENV=~/path/to/.env.m365
 #   PYFSR="-e /path/to/pyfsr" points the venv at a local pyfsr build that has the live harness.
@@ -21,7 +23,10 @@ LIVE_ENV ?=
 
 ENVRUN := $(if $(LIVE_ENV),envrun $(LIVE_ENV) --,)
 
-.PHONY: setup test seed live warm
+FSRPB ?= fsrpb
+FW_PY ?= python3
+
+.PHONY: setup test seed live warm ingestion ingestion-live
 
 setup: $(VENV)/.installed
 
@@ -44,3 +49,13 @@ warm: setup
 	@test -n "$(INSTANCE)" || { echo "usage: make warm INSTANCE=<pyfsr-alias>" >&2; exit 2; }
 	mkdir -p .cache
 	PYFSR_INSTANCE=$(INSTANCE) fsrpb warmup --db .cache/fsr_reference.db --label $(INSTANCE)
+
+ingestion: setup
+	@test -n "$(INSTANCE)" || { echo "usage: make ingestion INSTANCE=<pyfsr-alias>" >&2; exit 2; }
+	$(FW_PY) tools/build_ingestion.py
+	$(FSRPB) --db .cache/fsr_reference.db compile --instance $(INSTANCE) -o playbooks/ingestion.json playbooks/ingestion.yaml
+	$(PYTHON) tools/pin_ingestion.py playbooks/ingestion.json
+
+ingestion-live: setup
+	@test -n "$(INSTANCE)" || { echo "usage: make ingestion-live INSTANCE=<pyfsr-alias>" >&2; exit 2; }
+	$(ENVRUN) $(PYTHON) tools/ingestion_live.py --instance $(INSTANCE) all
