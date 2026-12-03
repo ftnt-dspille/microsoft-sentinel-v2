@@ -19,9 +19,9 @@ appliance (38 incidents, 38 distinct keys); the ingestion spec lives in
 | `severity` | `properties.severity` | the repo's `severity_expr` reaches the nested ARM property; resolveRange map `high→High, medium→Medium, low→Low, informational→Low`; unmapped → Medium. Live values: Medium(20), Low(9), High(8), Informational(1) |
 | `description` | `properties.description` | HTML-escaped; empty-string default |
 | `sourcedata` | full incident JSON | the complete ARM incident resource |
-| `state` | — | create-only `New` (AlertState); never reset on update |
-| `status` | — | create-only `Open`. **Vendor `properties.status` is deliberately NOT mapped** — the spec records that triage must never be reset by a re-pull. See decisions |
-| `type` | — | **NOT mapped** — lands on the platform default "Other / Unknown". See decisions |
+| `state` | (none) | create-only `New` (AlertState); never reset on update |
+| `status` | (none) | create-only `Open`. **Vendor `properties.status` is deliberately NOT mapped**: the spec records that triage must never be reset by a re-pull. See decisions |
+| `type` | (none) | **NOT mapped**: lands on the platform default "Other / Unknown". See decisions |
 
 ## Unmapped vendor fields (all preserved in `sourcedata`)
 
@@ -34,13 +34,13 @@ The alerts module on this schema has no columns for any of these; they ride in
 
 ## Decisions pending
 
-1. **`type`**: incidents carry no category field — there is no honest mapping
+1. **`type`**: incidents carry no category field; there is no honest mapping
    signal, so these alerts stay Other / Unknown unless the mapping is driven from
    the analytic-rule provenance inside `additionalData`.
-2. **`status`**: the strongest candidate of all seven sources — the vendor
+2. **`status`**: the strongest candidate of all seven sources: the vendor
    lifecycle is explicit (New / Active / Closed) and 18/38 stored incidents are
    Closed while their SOAR copies sit Open. The template's status machinery
    (`status_field`/`status_map`, refreshed on update, analyst `state` untouched)
    would map New→Open/New, Active→In Progress, Closed→Closed. This contradicts the
-   spec's recorded "never reset triage" comment only if `state` were mapped — it
+   spec's recorded "never reset triage" comment only if `state` were mapped; it
    would not be.
