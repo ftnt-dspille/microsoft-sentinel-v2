@@ -14,33 +14,38 @@ appliance (38 incidents, 38 distinct keys); the ingestion spec lives in
 | SOAR field | Vendor source | Notes |
 |---|---|---|
 | `name` | `properties.title` | truncated to 250 chars; "Untitled" when absent |
-| `sourceId` | `name` | the ARM resource name (a GUID) as the natural upsert key. **No source prefix**; a `source_id_prefix` template field is pending |
+| `sourceId` | `sentinel-` ~ `name` | the ARM resource name (a GUID) as the natural upsert key with an explicit `sentinel-` prefix (other sources emit GUID-shaped ids too), via the template's first-class `source_id_prefix` field |
 | `source` | connector label | "Microsoft Sentinel v2" |
 | `severity` | `properties.severity` | the repo's `severity_expr` reaches the nested ARM property; resolveRange map `high→High, medium→Medium, low→Low, informational→Low`; unmapped → Medium. Live values: Medium(20), Low(9), High(8), Informational(1) |
 | `description` | `properties.description` | HTML-escaped; empty-string default |
 | `sourcedata` | full incident JSON | the complete ARM incident resource |
 | `state` | (none) | create-only `New` (AlertState); never reset on update |
-| `status` | (none) | create-only `Open`. **Vendor `properties.status` is deliberately NOT mapped**: the spec records that triage must never be reset by a re-pull. See decisions |
+| `status` | `properties.status` | resolveRange picklist map: `New→Open, Active→Investigating, Closed→Closed`; unmapped values → Open. In `__fieldsToUpdate`, so every re-pull refreshes it |
 | `type` | (none) | **NOT mapped**: lands on the platform default "Other / Unknown". See decisions |
 
 ## Unmapped vendor fields (all preserved in `sourcedata`)
 
-- **Incident lifecycle**: `properties.status` (New(10) / Active(10) / Closed(18) across the stored incidents), `properties.classification` (Undetermined / FalsePositive), `properties.classificationComment`, `properties.classificationReason`, `properties.owner`/`assignedTo`, `etag`
+- **Incident lifecycle**: `properties.classification` (Undetermined / FalsePositive), `properties.classificationComment`, `properties.classificationReason`, `properties.owner`/`assignedTo`, `etag`. `properties.status` is mapped (see above); the rest stay here
 - **Incident context**: `properties.incidentNumber`, `properties.incidentUrl`, `properties.providerName` (Azure Sentinel / Microsoft XDR), `properties.alertProductNames[]`, `properties.alertsCount`, `properties.bookmarksCount`, `properties.commentsCount`, `properties.labels[]` (`labelName`, `labelType`), `properties.additionalData`, `properties.email`, `properties.id`
 - **Timing**: `properties.createdTimeUtc`, `properties.firstActivityTimeUtc`, `properties.lastActivityTimeUtc`, `properties.lastModifiedTimeUtc` (the watermark field)
 
 The alerts module on this schema has no columns for any of these; they ride in
 `sourcedata` verbatim.
 
-## Decisions pending
+## Mapping decisions (approved 2026-12-03)
 
-1. **`type`**: incidents carry no category field; there is no honest mapping
-   signal, so these alerts stay Other / Unknown unless the mapping is driven from
-   the analytic-rule provenance inside `additionalData`.
-2. **`status`**: the strongest candidate of all seven sources: the vendor
-   lifecycle is explicit (New / Active / Closed) and 18/38 stored incidents are
-   Closed while their SOAR copies sit Open. The template's status machinery
-   (`status_field`/`status_map`, refreshed on update, analyst `state` untouched)
-   would map New→Open/New, Active→In Progress, Closed→Closed. This contradicts the
-   spec's recorded "never reset triage" comment only if `state` were mapped; it
-   would not be.
+1. **`type`** stays unmapped: incidents carry no category field and the analytic-rule
+   provenance inside `additionalData` is too indirect to route honestly, so these
+   alerts stay on the platform default `Other / Unknown`.
+2. **`status`** follows the vendor incident lifecycle (the strongest candidate of
+   the seven sources): `New (10) / Active (10) / Closed (18)` across the stored
+   incidents while their SOAR copies all sat `Open`. Map:
+   `New→Open, Active→Investigating, Closed→Closed`, implemented as
+   `status_expr="vars.item.properties.status"` + `status_map`, refreshed on every
+   re-pull. Analyst `state` stays create-only, so triage is never reset: the
+   spec's old "never reset triage" comment only ever guarded `state`, which is
+   untouched.
+3. **`sourceId` prefix**: `sentinel-`, via the template's first-class
+   `source_id_prefix` spec field. Stored alerts whose sourceId is still the bare
+   ARM name are migrated in place on the appliance; the next ingest run upserts on
+   the prefixed key instead of duplicating them.
