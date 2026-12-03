@@ -55,8 +55,14 @@ SPEC = IngestionSpec(
     severity_expr="vars.item.properties.severity",
     severity_map={"high": "High", "medium": "Medium", "low": "Low", "informational": "Low"},
     default_severity="Medium",
-    # Status stays create-only (New/Open): an analyst's triage in FortiSOAR is never reset
-    # by a re-read of the Sentinel incident.
+    # Status follows the vendor incident lifecycle (New, Active, Closed) on update; the
+    # analyst state stays create-only (New), so triage in FortiSOAR is never reset by a
+    # re-read of the Sentinel incident.
+    status_expr="vars.item.properties.status",
+    status_map={"new": "Open", "active": "Investigating", "closed": "Closed"},
+    # sentinel- keeps these sourceIds distinct from the other sources' GUID-shaped ids
+    # (FortiSOAR alerts.sourceId is unique across sources).
+    source_id_prefix="sentinel-",
     sample_record=SAMPLE_INCIDENT,
     max_items=500,
     backfill_days=7,

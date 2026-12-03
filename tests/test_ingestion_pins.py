@@ -98,9 +98,11 @@ def test_create_record_upserts_on_source_id_and_keeps_triage():
     assert create["operation"] == "Overwrite"  # the compiled form of is_upsert
     assert create["collection"].endswith("/alerts")
     fields = create["resource"]
-    assert fields["sourceId"] == "{{ vars.item.name | string }}"
+    # sentinel- keeps these sourceIds distinct from the other sources' GUID-shaped ids
+    assert fields["sourceId"] == "sentinel-{{ vars.item.name | string }}"
     fields_to_update = fields["__fieldsToUpdate"]
-    assert "state" not in fields_to_update and "status" not in fields_to_update, fields_to_update
+    assert "state" not in fields_to_update, fields_to_update  # triage state is never reset
+    assert "status" in fields_to_update  # the vendor incident lifecycle follows the source
     assert "severity" in fields_to_update and "name" in fields_to_update
 
 

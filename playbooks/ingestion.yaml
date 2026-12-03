@@ -265,6 +265,8 @@ playbooks:
       severity_map: '{''high'': {{ ''Severity'' | picklist(''High'') }}, ''medium'': {{ ''Severity'' |
         picklist(''Medium'') }}, ''low'': {{ ''Severity'' | picklist(''Low'') }}, ''informational'': {{
         ''Severity'' | picklist(''Low'') }}}'
+      status_map: '{''new'': {{ ''AlertStatus'' | picklist(''Open'') }}, ''active'': {{ ''AlertStatus''
+        | picklist(''Investigating'') }}, ''closed'': {{ ''AlertStatus'' | picklist(''Closed'') }}}'
     next: Create Record
   - name: Create Record
     type: create_record
@@ -280,16 +282,17 @@ playbooks:
     fields:
       name: '{{ vars.item.properties.title | default(''Untitled'') | truncate(250) }}'
       source: Microsoft Sentinel
-      sourceId: '{{ vars.item.name | string }}'
+      sourceId: sentinel-{{ vars.item.name | string }}
       severity: '{{ ((vars.item.properties.severity) | default('''') | string | lower | resolveRange(vars.severity_map))
         or (''Severity'' | picklist(''Medium'')) }}'
       description: '{{ vars.item.properties.description | default('''') | e }}'
       sourcedata: '{{ vars.item | toJSON }}'
+      status: '{{ ((vars.item.properties.status) | default('''') | string | lower | resolveRange(vars.status_map))
+        or (''AlertStatus'' | picklist(''Open'')) }}'
       state: '{{ "AlertState" | picklist("New") }}'
-      status: '{{ "AlertStatus" | picklist("Open") }}'
       __replace: 'true'
-      __fieldsToUpdate: '{{ [''name'', ''source'', ''sourceId'', ''severity'', ''description'', ''sourcedata'']
-        }}'
+      __fieldsToUpdate: '{{ [''name'', ''source'', ''sourceId'', ''severity'', ''description'', ''sourcedata'',
+        ''status''] }}'
     next: Update Last Pull Time
   - name: Update Last Pull Time
     type: connector

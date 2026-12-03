@@ -41,7 +41,7 @@
             "overrideIfNoMatch"
           ],
           "synchronous": false,
-          "lastModifyDate": 1796048718,
+          "lastModifyDate": 1796327514,
           "collection": "/api/3/workflow_collections/2682f898-403a-5c8f-808b-01b5c1a2d343",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/dc062897-ba57-5455-95fd-7886a7e521d9",
@@ -262,7 +262,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1796048718,
+          "lastModifyDate": 1796327514,
           "collection": "/api/3/workflow_collections/2682f898-403a-5c8f-808b-01b5c1a2d343",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/561b99be-31fa-52be-963e-f6aa342537a8",
@@ -674,7 +674,7 @@
           "remoteExecutableFlag": 0,
           "parameters": [],
           "synchronous": false,
-          "lastModifyDate": 1796048718,
+          "lastModifyDate": 1796327514,
           "collection": "/api/3/workflow_collections/2682f898-403a-5c8f-808b-01b5c1a2d343",
           "versions": [],
           "triggerStep": "/api/3/workflow_steps/f61aaa79-5af3-581f-98b4-ff951181202f",
@@ -787,7 +787,8 @@
               "arguments": {
                 "incident_source_data": "{{ vars.steps.Fetch_Records.data }}",
                 "MicrosoftSentinelMacroName": "{{ vars.steps.Fetch_Records.MicrosoftSentinelMacroName }}",
-                "severity_map": "{'high': {{ 'Severity' | picklist('High') }}, 'medium': {{ 'Severity' | picklist('Medium') }}, 'low': {{ 'Severity' | picklist('Low') }}, 'informational': {{ 'Severity' | picklist('Low') }}}"
+                "severity_map": "{'high': {{ 'Severity' | picklist('High') }}, 'medium': {{ 'Severity' | picklist('Medium') }}, 'low': {{ 'Severity' | picklist('Low') }}, 'informational': {{ 'Severity' | picklist('Low') }}}",
+                "status_map": "{'new': {{ 'AlertStatus' | picklist('Open') }}, 'active': {{ 'AlertStatus' | picklist('Investigating') }}, 'closed': {{ 'AlertStatus' | picklist('Closed') }}}"
               },
               "status": null,
               "top": "510",
@@ -805,14 +806,14 @@
                 "resource": {
                   "name": "{{ vars.item.properties.title | default('Untitled') | truncate(250) }}",
                   "source": "Microsoft Sentinel",
-                  "sourceId": "{{ vars.item.name | string }}",
+                  "sourceId": "sentinel-{{ vars.item.name | string }}",
                   "severity": "{{ ((vars.item.properties.severity) | default('') | string | lower | resolveRange(vars.severity_map)) or ('Severity' | picklist('Medium')) }}",
                   "description": "{{ vars.item.properties.description | default('') | e }}",
                   "sourcedata": "{{ vars.item | toJSON }}",
+                  "status": "{{ ((vars.item.properties.status) | default('') | string | lower | resolveRange(vars.status_map)) or ('AlertStatus' | picklist('Open')) }}",
                   "state": "{{ \"AlertState\" | picklist(\"New\") }}",
-                  "status": "{{ \"AlertStatus\" | picklist(\"Open\") }}",
                   "__replace": "true",
-                  "__fieldsToUpdate": "{{ ['name', 'source', 'sourceId', 'severity', 'description', 'sourcedata'] }}"
+                  "__fieldsToUpdate": "{{ ['name', 'source', 'sourceId', 'severity', 'description', 'sourcedata', 'status'] }}"
                 },
                 "collection": "/api/3/upsert/alerts",
                 "for_each": {

@@ -104,10 +104,10 @@ def test_severity_maps_to_the_picklist(sev, want):
     assert got.strip() == want
 
 
-def test_source_id_is_the_incident_arm_name():
+def test_source_id_is_the_prefixed_incident_arm_name():
     create = _step(_playbook("Ingest"), "Create Record")
     got = _env().from_string(create["fields"]["sourceId"]).render({"vars": {"item": _incident()}})
-    assert got == "11111111-2222-3333-4444-555555555555"
+    assert got == "sentinel-11111111-2222-3333-4444-555555555555"
 
 
 def test_name_truncates_and_defaults():
@@ -122,5 +122,7 @@ def test_name_truncates_and_defaults():
 def test_create_only_fields_are_not_in_fields_to_update():
     create = _step(_playbook("Ingest"), "Create Record")
     assert create["fields"]["state"] and create["fields"]["status"]
+    # state (the analyst's triage) is create-only; status follows the vendor lifecycle
+    # on update by decision, so it IS in __fieldsToUpdate.
     assert "state" not in create["fields"]["__fieldsToUpdate"]
-    assert "status" not in create["fields"]["__fieldsToUpdate"]
+    assert "status" in create["fields"]["__fieldsToUpdate"]
