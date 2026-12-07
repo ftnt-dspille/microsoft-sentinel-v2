@@ -1,7 +1,7 @@
 {
   "name": "microsoft-sentinel-v2",
   "label": "Microsoft Sentinel",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Microsoft Sentinel connector v2: manage incidents, incident comments and relations, alerts, entities and bookmarks, threat intelligence indicators and watchlists (with items) through the Azure Resource Manager Microsoft.SecurityInsights API. Authenticates with a Microsoft Entra ID app registration (client credentials). Grant the app Microsoft Sentinel Contributor on the workspace. Includes Execute API Request, which calls any ARM endpoint with the connector's credentials.",
   "publisher": "Fortinet",
   "cs_approved": false,

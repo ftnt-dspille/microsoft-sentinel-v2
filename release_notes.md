@@ -1,5 +1,11 @@
 # Release notes
 
+## 2.0.1
+
+Sample playbooks now cover every operation: 28 per-operation playbooks were added beside the existing Sentinel Incident Triage use case, so all 32 operations are referenced by a sample. Each one takes its operation's parameters as typed inputs, makes one connector call and returns a summary. Operations whose fields depend on a type (threat intelligence indicator pattern type) are pinned to their first type in the sample. The sample collection is renamed to "Sample - Microsoft Sentinel - 2.0.1".
+
+No connector code changed. Verification: offline tests and the operation-coverage gate pass; the playbooks compile and validate. The new playbooks have not been run against a live workspace.
+
 ## 2.0.0
 
 The v2 Microsoft Sentinel connector. Same operations as 1.1.0 (incidents, incident alerts, entities and bookmarks, incident relations and comments, threat intelligence indicators, watchlists and watchlist items), with these changes:

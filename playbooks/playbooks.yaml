@@ -8,7 +8,7 @@
 # Live runs need the connector configured with an Entra ID app registration that holds Microsoft Sentinel
 # Contributor on the workspace. Build the JSON with: fsrpb compile --instance <instance> -o playbooks/playbooks.json playbooks/playbooks.yaml
 
-collection: Sample - Microsoft Sentinel v2 - 2.0.0
+collection: Sample - Microsoft Sentinel - 2.0.1
 description: >-
   Use-case playbooks for the "Microsoft Sentinel" v2 connector: triage a Sentinel incident
   (escalate high severity, comment on every path, note linked bookmarks) or close it with a
@@ -196,4 +196,1136 @@ playbooks:
           outcome: not_found
 
       - name: End Triage
+        type: end
+
+  - name: "Microsoft Sentinel: Create Threat Intelligence Indicator"
+    description: >-
+      Runs the Create Threat Intelligence Indicator operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: displayName, pattern, source, confidence, description, threatIntelligenceTags, threatTypes, indicatorTypes, labels, additional_fields. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs. This sample sends patternType = Domain Name (fixed; the fields for that value are the inputs).
+    is_active: true
+    parameters: [displayName, pattern, source, confidence, description, threatIntelligenceTags, threatTypes, indicatorTypes, labels, additional_fields]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Create Threat Intelligence Indicator"
+        inputVariables:
+          - {name: displayName, type: string, label: "Display Name"}
+          - {name: pattern, type: string, label: "Domain Name"}
+          - {name: source, type: string, label: "Source"}
+          - {name: confidence, type: integer, label: "Confidence"}
+          - {name: description, type: string, label: "Description"}
+          - {name: threatIntelligenceTags, type: string, label: "Tags"}
+          - {name: threatTypes, type: string, label: "Threat Type"}
+          - {name: indicatorTypes, type: string, label: "Indicator Type"}
+          - {name: labels, type: string, label: "Labels"}
+          - {name: additional_fields, type: string, label: "Additional Fields"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: create_threat_intelligence_indicator
+        params:
+          patternType: "Domain Name"
+          displayName: "{{ vars.input.params.displayName }}"
+          pattern: "{{ vars.input.params.pattern }}"
+          source: "{{ vars.input.params.source }}"
+          confidence: "{{ vars.input.params.confidence }}"
+          description: "{{ vars.input.params.description }}"
+          threatIntelligenceTags: "{{ vars.input.params.threatIntelligenceTags }}"
+          threatTypes: "{{ vars.input.params.threatTypes }}"
+          indicatorTypes: "{{ vars.input.params.indicatorTypes }}"
+          labels: "{{ vars.input.params.labels }}"
+          additional_fields: "{{ vars.input.params.additional_fields }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Create Threat Intelligence Indicator result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Get All Threat Intelligence Indicators"
+    description: >-
+      Runs the Get All Threat Intelligence Indicators operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: $filter, $orderby, $top, $skipToken. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [$filter, $orderby, $top, $skipToken]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Get All Threat Intelligence Indicators"
+        inputVariables:
+          - {name: $filter, type: string, label: "Search Query"}
+          - {name: $orderby, type: string, label: "Order By"}
+          - {name: $top, type: integer, label: "Number of Indicators to Fetch"}
+          - {name: $skipToken, type: string, label: "Skip Token"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: get_all_threat_intelligence_indicators
+        params:
+          "$filter": "{{ vars.input.params['$filter'] }}"
+          "$orderby": "{{ vars.input.params['$orderby'] }}"
+          "$top": "{{ vars.input.params['$top'] }}"
+          "$skipToken": "{{ vars.input.params['$skipToken'] }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get All Threat Intelligence Indicators: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value | length }} item(s) returned. First: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value[:3] | tojson | truncate(400) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Get Threat Intelligence Indicator"
+    description: >-
+      Runs the Get Threat Intelligence Indicator operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: id. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [id]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Get Threat Intelligence Indicator"
+        inputVariables:
+          - {name: id, type: string, label: "Threat Intelligence Indicator ID"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: get_threat_intelligence_indicator
+        params:
+          id: "{{ vars.input.params.id }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get Threat Intelligence Indicator result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Update Threat Intelligence Indicator"
+    description: >-
+      Runs the Update Threat Intelligence Indicator operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: id, displayName, pattern, source, confidence, description, threatIntelligenceTags, threatTypes, indicatorTypes, labels, additional_fields. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs. This sample sends patternType = Domain Name (fixed; the fields for that value are the inputs).
+    is_active: true
+    parameters: [id, displayName, pattern, source, confidence, description, threatIntelligenceTags, threatTypes, indicatorTypes, labels, additional_fields]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Update Threat Intelligence Indicator"
+        inputVariables:
+          - {name: id, type: string, label: "Threat Intelligence Indicator ID"}
+          - {name: displayName, type: string, label: "Display Name"}
+          - {name: pattern, type: string, label: "Domain Name"}
+          - {name: source, type: string, label: "Source"}
+          - {name: confidence, type: integer, label: "Confidence"}
+          - {name: description, type: string, label: "Description"}
+          - {name: threatIntelligenceTags, type: string, label: "Tags"}
+          - {name: threatTypes, type: string, label: "Threat Type"}
+          - {name: indicatorTypes, type: string, label: "Indicator Type"}
+          - {name: labels, type: string, label: "Labels"}
+          - {name: additional_fields, type: string, label: "Additional Fields"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: update_threat_intelligence_indicator
+        params:
+          patternType: "Domain Name"
+          id: "{{ vars.input.params.id }}"
+          displayName: "{{ vars.input.params.displayName }}"
+          pattern: "{{ vars.input.params.pattern }}"
+          source: "{{ vars.input.params.source }}"
+          confidence: "{{ vars.input.params.confidence }}"
+          description: "{{ vars.input.params.description }}"
+          threatIntelligenceTags: "{{ vars.input.params.threatIntelligenceTags }}"
+          threatTypes: "{{ vars.input.params.threatTypes }}"
+          indicatorTypes: "{{ vars.input.params.indicatorTypes }}"
+          labels: "{{ vars.input.params.labels }}"
+          additional_fields: "{{ vars.input.params.additional_fields }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Update Threat Intelligence Indicator result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Delete Threat Intelligence Indicator"
+    description: >-
+      Runs the Delete Threat Intelligence Indicator operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: id. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [id]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Delete Threat Intelligence Indicator"
+        inputVariables:
+          - {name: id, type: string, label: "Threat Intelligence Indicator ID"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: delete_threat_intelligence_indicator
+        params:
+          id: "{{ vars.input.params.id }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Delete Threat Intelligence Indicator result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Get Incident List"
+    description: >-
+      Runs the Get Incident List operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: created_datetime, Severity, Status, $filter, $orderby, $top, $skipToken. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [created_datetime, Severity, Status, $filter, $orderby, $top, $skipToken]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Get Incident List"
+        inputVariables:
+          - {name: created_datetime, type: string, label: "Created DateTime"}
+          - {name: Severity, type: string, label: "Severity"}
+          - {name: Status, type: string, label: "Status"}
+          - {name: $filter, type: string, label: "Search Query"}
+          - {name: $orderby, type: string, label: "Order By"}
+          - {name: $top, type: integer, label: "Number of Incidents to Fetch"}
+          - {name: $skipToken, type: string, label: "Skip Token"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: get_incident_list
+        params:
+          created_datetime: "{{ vars.input.params.created_datetime }}"
+          Severity: "{{ vars.input.params.Severity }}"
+          Status: "{{ vars.input.params.Status }}"
+          "$filter": "{{ vars.input.params['$filter'] }}"
+          "$orderby": "{{ vars.input.params['$orderby'] }}"
+          "$top": "{{ vars.input.params['$top'] }}"
+          "$skipToken": "{{ vars.input.params['$skipToken'] }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get Incident List: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value | length }} item(s) returned. First: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value[:3] | tojson | truncate(400) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Get Incident Alert List"
+    description: >-
+      Runs the Get Incident Alert List operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: incidentId. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [incidentId]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Get Incident Alert List"
+        inputVariables:
+          - {name: incidentId, type: string, label: "Incident ID"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: get_alert_list
+        params:
+          incidentId: "{{ vars.input.params.incidentId }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get Incident Alert List: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value | length }} item(s) returned. First: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value[:3] | tojson | truncate(400) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Get Incident Entities List"
+    description: >-
+      Runs the Get Incident Entities List operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: incidentId. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [incidentId]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Get Incident Entities List"
+        inputVariables:
+          - {name: incidentId, type: string, label: "Incident ID"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: get_entities_list
+        params:
+          incidentId: "{{ vars.input.params.incidentId }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get Incident Entities List result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Create Incident Relations"
+    description: >-
+      Runs the Create Incident Relations operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: incidentId, relationName, resourceId. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [incidentId, relationName, resourceId]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Create Incident Relations"
+        inputVariables:
+          - {name: incidentId, type: string, label: "Incident ID"}
+          - {name: relationName, type: string, label: "Relation Name"}
+          - {name: resourceId, type: string, label: "Resource ID"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: create_incident_relations
+        params:
+          incidentId: "{{ vars.input.params.incidentId }}"
+          relationName: "{{ vars.input.params.relationName }}"
+          resourceId: "{{ vars.input.params.resourceId }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Create Incident Relations result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Get All Incident Relations"
+    description: >-
+      Runs the Get All Incident Relations operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: incidentId, $filter, $orderby, $top, $skipToken. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [incidentId, $filter, $orderby, $top, $skipToken]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Get All Incident Relations"
+        inputVariables:
+          - {name: incidentId, type: string, label: "Incident ID"}
+          - {name: $filter, type: string, label: "Search Query"}
+          - {name: $orderby, type: string, label: "Order By"}
+          - {name: $top, type: integer, label: "Number of Incident Relations to Fetch"}
+          - {name: $skipToken, type: string, label: "Skip Token"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: get_all_incident_relations
+        params:
+          incidentId: "{{ vars.input.params.incidentId }}"
+          "$filter": "{{ vars.input.params['$filter'] }}"
+          "$orderby": "{{ vars.input.params['$orderby'] }}"
+          "$top": "{{ vars.input.params['$top'] }}"
+          "$skipToken": "{{ vars.input.params['$skipToken'] }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get All Incident Relations: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value | length }} item(s) returned. First: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value[:3] | tojson | truncate(400) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Get Incident Relation"
+    description: >-
+      Runs the Get Incident Relation operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: incidentId, relationName. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [incidentId, relationName]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Get Incident Relation"
+        inputVariables:
+          - {name: incidentId, type: string, label: "Incident ID"}
+          - {name: relationName, type: string, label: "Relation Name"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: get_incident_relations
+        params:
+          incidentId: "{{ vars.input.params.incidentId }}"
+          relationName: "{{ vars.input.params.relationName }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get Incident Relation result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Update Incident Relations"
+    description: >-
+      Runs the Update Incident Relations operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: incidentId, relationName, resourceId. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [incidentId, relationName, resourceId]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Update Incident Relations"
+        inputVariables:
+          - {name: incidentId, type: string, label: "Incident ID"}
+          - {name: relationName, type: string, label: "Relation Name"}
+          - {name: resourceId, type: string, label: "Resource ID"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: update_incident_relations
+        params:
+          incidentId: "{{ vars.input.params.incidentId }}"
+          relationName: "{{ vars.input.params.relationName }}"
+          resourceId: "{{ vars.input.params.resourceId }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Update Incident Relations result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Delete Incident Relation"
+    description: >-
+      Runs the Delete Incident Relation operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: incidentId, relationName. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [incidentId, relationName]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Delete Incident Relation"
+        inputVariables:
+          - {name: incidentId, type: string, label: "Incident ID"}
+          - {name: relationName, type: string, label: "Relation Name"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: delete_incident_relation
+        params:
+          incidentId: "{{ vars.input.params.incidentId }}"
+          relationName: "{{ vars.input.params.relationName }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Delete Incident Relation result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Get All Incident Comments"
+    description: >-
+      Runs the Get All Incident Comments operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: incidentId, $filter, $orderby, $top, $skipToken. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [incidentId, $filter, $orderby, $top, $skipToken]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Get All Incident Comments"
+        inputVariables:
+          - {name: incidentId, type: string, label: "Incident ID"}
+          - {name: $filter, type: string, label: "Search Query"}
+          - {name: $orderby, type: string, label: "Order By"}
+          - {name: $top, type: integer, label: "Number of Incident Comments to Fetch"}
+          - {name: $skipToken, type: string, label: "Skip Token"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: get_all_incident_comments
+        params:
+          incidentId: "{{ vars.input.params.incidentId }}"
+          "$filter": "{{ vars.input.params['$filter'] }}"
+          "$orderby": "{{ vars.input.params['$orderby'] }}"
+          "$top": "{{ vars.input.params['$top'] }}"
+          "$skipToken": "{{ vars.input.params['$skipToken'] }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get All Incident Comments: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value | length }} item(s) returned. First: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value[:3] | tojson | truncate(400) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Get Incident Comment"
+    description: >-
+      Runs the Get Incident Comment operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: incidentcommentId, incidentId. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [incidentcommentId, incidentId]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Get Incident Comment"
+        inputVariables:
+          - {name: incidentcommentId, type: string, label: "Incident Comment ID"}
+          - {name: incidentId, type: string, label: "Incident ID"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: get_incident_comment
+        params:
+          incidentcommentId: "{{ vars.input.params.incidentcommentId }}"
+          incidentId: "{{ vars.input.params.incidentId }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get Incident Comment result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Update Incident Comment"
+    description: >-
+      Runs the Update Incident Comment operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: incidentcommentId, incidentId, message. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [incidentcommentId, incidentId, message]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Update Incident Comment"
+        inputVariables:
+          - {name: incidentcommentId, type: string, label: "Incident Comment ID"}
+          - {name: incidentId, type: string, label: "Incident ID"}
+          - {name: message, type: string, label: "Message"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: update_incident_comment
+        params:
+          incidentcommentId: "{{ vars.input.params.incidentcommentId }}"
+          incidentId: "{{ vars.input.params.incidentId }}"
+          message: "{{ vars.input.params.message }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Update Incident Comment result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Delete Incident Comment"
+    description: >-
+      Runs the Delete Incident Comment operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: incidentcommentId, incidentId. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [incidentcommentId, incidentId]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Delete Incident Comment"
+        inputVariables:
+          - {name: incidentcommentId, type: string, label: "Incident Comment ID"}
+          - {name: incidentId, type: string, label: "Incident ID"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: delete_incident_comment
+        params:
+          incidentcommentId: "{{ vars.input.params.incidentcommentId }}"
+          incidentId: "{{ vars.input.params.incidentId }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Delete Incident Comment result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Create Watchlist"
+    description: >-
+      Runs the Create Watchlist operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: watchlistAlias, displayName, itemsSearchKey, provider, source, description, etag, custom_attributes. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [watchlistAlias, displayName, itemsSearchKey, provider, source, description, etag, custom_attributes]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Create Watchlist"
+        inputVariables:
+          - {name: watchlistAlias, type: string, label: "Watchlist Alias"}
+          - {name: displayName, type: string, label: "Display Name"}
+          - {name: itemsSearchKey, type: string, label: "Item Search key"}
+          - {name: provider, type: string, label: "Provider"}
+          - {name: source, type: string, label: "Source"}
+          - {name: description, type: string, label: "Description"}
+          - {name: etag, type: string, label: "ETag"}
+          - {name: custom_attributes, type: string, label: "Custom Properties"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: create_watchlist
+        params:
+          watchlistAlias: "{{ vars.input.params.watchlistAlias }}"
+          displayName: "{{ vars.input.params.displayName }}"
+          itemsSearchKey: "{{ vars.input.params.itemsSearchKey }}"
+          provider: "{{ vars.input.params.provider }}"
+          source: "{{ vars.input.params.source }}"
+          description: "{{ vars.input.params.description }}"
+          etag: "{{ vars.input.params.etag }}"
+          custom_attributes: "{{ vars.input.params.custom_attributes }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Create Watchlist result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Get All Watchlist"
+    description: >-
+      Runs the Get All Watchlist operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: $skipToken. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [$skipToken]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Get All Watchlist"
+        inputVariables:
+          - {name: $skipToken, type: string, label: "Skip Token"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: get_all_watchlist
+        params:
+          "$skipToken": "{{ vars.input.params['$skipToken'] }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get All Watchlist: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value | length }} item(s) returned. First: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value[:3] | tojson | truncate(400) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Get Watchlist"
+    description: >-
+      Runs the Get Watchlist operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: watchlistAlias. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [watchlistAlias]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Get Watchlist"
+        inputVariables:
+          - {name: watchlistAlias, type: string, label: "Watchlist Alias"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: get_watchlist
+        params:
+          watchlistAlias: "{{ vars.input.params.watchlistAlias }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get Watchlist result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Update Watchlist"
+    description: >-
+      Runs the Update Watchlist operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: watchlistAlias, displayName, itemsSearchKey, provider, source, description, etag, custom_attributes. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [watchlistAlias, displayName, itemsSearchKey, provider, source, description, etag, custom_attributes]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Update Watchlist"
+        inputVariables:
+          - {name: watchlistAlias, type: string, label: "Watchlist Alias"}
+          - {name: displayName, type: string, label: "Display Name"}
+          - {name: itemsSearchKey, type: string, label: "Item Search key"}
+          - {name: provider, type: string, label: "Provider"}
+          - {name: source, type: string, label: "Source"}
+          - {name: description, type: string, label: "Description"}
+          - {name: etag, type: string, label: "ETag"}
+          - {name: custom_attributes, type: string, label: "Custom Properties"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: update_watchlist
+        params:
+          watchlistAlias: "{{ vars.input.params.watchlistAlias }}"
+          displayName: "{{ vars.input.params.displayName }}"
+          itemsSearchKey: "{{ vars.input.params.itemsSearchKey }}"
+          provider: "{{ vars.input.params.provider }}"
+          source: "{{ vars.input.params.source }}"
+          description: "{{ vars.input.params.description }}"
+          etag: "{{ vars.input.params.etag }}"
+          custom_attributes: "{{ vars.input.params.custom_attributes }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Update Watchlist result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Delete Watchlist"
+    description: >-
+      Runs the Delete Watchlist operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: watchlistAlias. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [watchlistAlias]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Delete Watchlist"
+        inputVariables:
+          - {name: watchlistAlias, type: string, label: "Watchlist Alias"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: delete_watchlist
+        params:
+          watchlistAlias: "{{ vars.input.params.watchlistAlias }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Delete Watchlist result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Create Watchlist Item"
+    description: >-
+      Runs the Create Watchlist Item operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: watchlistAlias, itemsKeyValue, watchlistItemId, etag, custom_attributes. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [watchlistAlias, itemsKeyValue, watchlistItemId, etag, custom_attributes]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Create Watchlist Item"
+        inputVariables:
+          - {name: watchlistAlias, type: string, label: "Watchlist Alias"}
+          - {name: itemsKeyValue, type: string, label: "Item Key Value"}
+          - {name: watchlistItemId, type: string, label: "Watchlist Item ID"}
+          - {name: etag, type: string, label: "ETag"}
+          - {name: custom_attributes, type: string, label: "Custom Properties"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: create_watchlist_item
+        params:
+          watchlistAlias: "{{ vars.input.params.watchlistAlias }}"
+          itemsKeyValue: "{{ vars.input.params.itemsKeyValue }}"
+          watchlistItemId: "{{ vars.input.params.watchlistItemId }}"
+          etag: "{{ vars.input.params.etag }}"
+          custom_attributes: "{{ vars.input.params.custom_attributes }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Create Watchlist Item result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Get All Watchlist Items"
+    description: >-
+      Runs the Get All Watchlist Items operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: watchlistAlias, $skipToken. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [watchlistAlias, $skipToken]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Get All Watchlist Items"
+        inputVariables:
+          - {name: watchlistAlias, type: string, label: "Watchlist Alias"}
+          - {name: $skipToken, type: string, label: "Skip Token"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: get_all_watchlist_items
+        params:
+          watchlistAlias: "{{ vars.input.params.watchlistAlias }}"
+          "$skipToken": "{{ vars.input.params['$skipToken'] }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get All Watchlist Items: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value | length }} item(s) returned. First: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value[:3] | tojson | truncate(400) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Get Watchlist Item"
+    description: >-
+      Runs the Get Watchlist Item operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: watchlistItemId, watchlistAlias. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [watchlistItemId, watchlistAlias]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Get Watchlist Item"
+        inputVariables:
+          - {name: watchlistItemId, type: string, label: "Watchlist Item ID"}
+          - {name: watchlistAlias, type: string, label: "Watchlist Alias"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: get_watchlist_item
+        params:
+          watchlistItemId: "{{ vars.input.params.watchlistItemId }}"
+          watchlistAlias: "{{ vars.input.params.watchlistAlias }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get Watchlist Item result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Update Watchlist Item"
+    description: >-
+      Runs the Update Watchlist Item operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: watchlistItemId, watchlistAlias, itemsKeyValue, etag, custom_attributes. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [watchlistItemId, watchlistAlias, itemsKeyValue, etag, custom_attributes]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Update Watchlist Item"
+        inputVariables:
+          - {name: watchlistItemId, type: string, label: "Watchlist Item ID"}
+          - {name: watchlistAlias, type: string, label: "Watchlist Alias"}
+          - {name: itemsKeyValue, type: string, label: "Item Key Value"}
+          - {name: etag, type: string, label: "ETag"}
+          - {name: custom_attributes, type: string, label: "Custom Properties"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: update_watchlist_item
+        params:
+          watchlistItemId: "{{ vars.input.params.watchlistItemId }}"
+          watchlistAlias: "{{ vars.input.params.watchlistAlias }}"
+          itemsKeyValue: "{{ vars.input.params.itemsKeyValue }}"
+          etag: "{{ vars.input.params.etag }}"
+          custom_attributes: "{{ vars.input.params.custom_attributes }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Update Watchlist Item result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Delete Watchlist Item"
+    description: >-
+      Runs the Delete Watchlist Item operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: watchlistItemId, watchlistAlias. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [watchlistItemId, watchlistAlias]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Delete Watchlist Item"
+        inputVariables:
+          - {name: watchlistItemId, type: string, label: "Watchlist Item ID"}
+          - {name: watchlistAlias, type: string, label: "Watchlist Alias"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: delete_watchlist_item
+        params:
+          watchlistItemId: "{{ vars.input.params.watchlistItemId }}"
+          watchlistAlias: "{{ vars.input.params.watchlistAlias }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Delete Watchlist Item result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Microsoft Sentinel: Execute API Request"
+    description: >-
+      Runs the Execute API Request operation of the Microsoft Sentinel connector and returns a readable
+      summary. Inputs: path, method, query, body, api_version. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [path, method, query, body, api_version]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Microsoft Sentinel: Execute API Request"
+        inputVariables:
+          - {name: path, type: string, label: "Path"}
+          - {name: method, type: string, label: "Method"}
+          - {name: query, type: string, label: "Query"}
+          - {name: body, type: string, label: "Body"}
+          - {name: api_version, type: string, label: "API Version"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: microsoft-sentinel-v2
+        operation: execute_api_request
+        params:
+          path: "{{ vars.input.params.path }}"
+          method: "{{ vars.input.params.method }}"
+          query: "{{ vars.input.params.query }}"
+          body: "{{ vars.input.params.body }}"
+          api_version: "{{ vars.input.params.api_version }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Execute API Request result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
         type: end
