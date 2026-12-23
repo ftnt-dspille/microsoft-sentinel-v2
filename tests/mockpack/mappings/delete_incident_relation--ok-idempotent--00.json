@@ -1,0 +1,64 @@
+{
+  "name": "delete_incident_relation ok-idempotent step 0",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/incidents/fbfb99fa-8638-50fa-8d5b-b6cd76989126/relations/8268340f-cb1e-539f-aff9-95dfcaa9ffbd",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2025-09-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "044b5481-e500-5f87-82dc-d3a9704c20fa"
+    },
+    "jsonBody": {}
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "delete_incident_relation",
+      "case": "ok-idempotent",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2025-09-01"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://management.azure.com",
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "authority_host": "https://login.microsoftonline.com",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "WorkspaceSubscriptionId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+          "WorkspaceResourceGroup": "example",
+          "WorkspaceName": "example",
+          "verify_ssl": true
+        },
+        "params": {
+          "incidentId": "fbfb99fa-8638-50fa-8d5b-b6cd76989126",
+          "relationName": "8268340f-cb1e-539f-aff9-95dfcaa9ffbd"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "Delete is idempotent; second delete of the other relation",
+        "result": {
+          "result": "Deleted relation '8268340f-cb1e-539f-aff9-95dfcaa9ffbd' from incident fbfb99fa-8638-50fa-8d5b-b6cd76989126"
+        },
+        "error": null
+      }
+    }
+  }
+}

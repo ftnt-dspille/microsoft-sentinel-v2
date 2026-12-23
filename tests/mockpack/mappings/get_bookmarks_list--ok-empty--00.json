@@ -1,0 +1,66 @@
+{
+  "name": "get_bookmarks_list ok-empty step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/incidents/fbfb99fa-8638-50fa-8d5b-b6cd76989126/bookmarks",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2025-09-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "b6a77081-9c31-5c9c-a4eb-e210215c018c"
+    },
+    "jsonBody": {
+      "value": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_bookmarks_list",
+      "case": "ok-empty",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2025-09-01"
+        },
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{}"
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://management.azure.com",
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "authority_host": "https://login.microsoftonline.com",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "WorkspaceSubscriptionId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+          "WorkspaceResourceGroup": "example",
+          "WorkspaceName": "example",
+          "verify_ssl": true
+        },
+        "params": {
+          "incidentId": "fbfb99fa-8638-50fa-8d5b-b6cd76989126"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "Read-only POST on the throwaway incident",
+        "result": {
+          "value": []
+        },
+        "error": null
+      }
+    }
+  }
+}

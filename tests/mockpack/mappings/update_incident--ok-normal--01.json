@@ -1,0 +1,77 @@
+{
+  "name": "update_incident ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "PUT",
+    "urlPath": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/incidents/fbfb99fa-8638-50fa-8d5b-b6cd76989126",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2025-09-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "ff84e495-670e-5517-b0f3-62149217c241"
+    },
+    "jsonBody": {
+      "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/fbfb99fa-8638-50fa-8d5b-b6cd76989126",
+      "name": "fbfb99fa-8638-50fa-8d5b-b6cd76989126",
+      "etag": "\"1d98ce4a-b305-5014-b0a9-4409542691df\"",
+      "type": "Microsoft.SecurityInsights/Incidents",
+      "properties": {
+        "title": "mockpack throwaway incident updated",
+        "severity": "Low",
+        "status": "Active",
+        "owner": {
+          "objectId": null,
+          "email": null,
+          "assignedTo": null,
+          "userPrincipalName": null,
+          "ownerType": null
+        },
+        "labels": [],
+        "lastModifiedTimeUtc": "1970-01-01T15:57:09.4435675Z",
+        "createdTimeUtc": "1970-01-01T15:57:05.8287094Z",
+        "incidentNumber": 58,
+        "additionalData": {
+          "alertsCount": 0,
+          "bookmarksCount": 0,
+          "commentsCount": 0,
+          "alertProductNames": [],
+          "tactics": [],
+          "techniques": []
+        },
+        "relatedAnalyticRuleIds": [],
+        "incidentUrl": "https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/fbfb99fa-8638-50fa-8d5b-b6cd76989126",
+        "providerName": "Azure Sentinel",
+        "providerIncidentId": "58"
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "update_incident",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2025-09-01"
+        },
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"properties\": {\"title\": \"mockpack throwaway incident updated\", \"severity\": \"Low\", \"status\": \"Active\", \"labels\": []}}"
+      }
+    }
+  },
+  "scenarioName": "update_incident--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

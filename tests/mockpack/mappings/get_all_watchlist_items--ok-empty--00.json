@@ -1,0 +1,65 @@
+{
+  "name": "get_all_watchlist_items ok-empty step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/watchlists/mockpackthrowaway/watchlistItems",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2025-09-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "b414cb91-1838-5c49-af9f-5bfc4a15450c"
+    },
+    "jsonBody": {
+      "value": []
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_all_watchlist_items",
+      "case": "ok-empty",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2025-09-01"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://management.azure.com",
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "authority_host": "https://login.microsoftonline.com",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "WorkspaceSubscriptionId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+          "WorkspaceResourceGroup": "example",
+          "WorkspaceName": "example",
+          "verify_ssl": true
+        },
+        "params": {
+          "watchlistAlias": "mockpackthrowaway"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "After the item was deleted",
+        "result": {
+          "value": []
+        },
+        "error": null
+      }
+    }
+  }
+}

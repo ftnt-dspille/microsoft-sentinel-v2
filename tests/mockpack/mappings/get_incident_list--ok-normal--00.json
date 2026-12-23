@@ -1,0 +1,489 @@
+{
+  "name": "get_incident_list ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/incidents",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "5"
+      },
+      "api-version": {
+        "equalTo": "2025-09-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "ee4ff64a-93d3-5c49-822e-ef38a02ba975"
+    },
+    "jsonBody": {
+      "value": [
+        {
+          "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/fbfb99fa-8638-50fa-8d5b-b6cd76989126",
+          "name": "fbfb99fa-8638-50fa-8d5b-b6cd76989126",
+          "etag": "\"e39f74a3-4673-5ae2-b44f-c8ac1007ae38\"",
+          "type": "Microsoft.SecurityInsights/Incidents",
+          "properties": {
+            "title": "mockpack throwaway incident",
+            "severity": "Low",
+            "status": "New",
+            "owner": {
+              "objectId": null,
+              "email": null,
+              "assignedTo": null,
+              "userPrincipalName": null,
+              "ownerType": null
+            },
+            "labels": [],
+            "lastModifiedTimeUtc": "1970-01-01T15:57:05.8287094Z",
+            "createdTimeUtc": "1970-01-01T15:57:05.8287094Z",
+            "incidentNumber": 58,
+            "additionalData": {
+              "alertsCount": 0,
+              "bookmarksCount": 0,
+              "commentsCount": 0,
+              "alertProductNames": [],
+              "tactics": [],
+              "techniques": []
+            },
+            "relatedAnalyticRuleIds": [],
+            "incidentUrl": "https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/fbfb99fa-8638-50fa-8d5b-b6cd76989126",
+            "providerName": "Azure Sentinel",
+            "providerIncidentId": "58"
+          }
+        },
+        {
+          "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/a82eeae9-fd9a-5ada-b848-4adbd75df656",
+          "name": "a82eeae9-fd9a-5ada-b848-4adbd75df656",
+          "etag": "\"e19ba1a1-fc65-5a29-887f-f015a3a6a755\"",
+          "type": "Microsoft.SecurityInsights/Incidents",
+          "properties": {
+            "title": "Admin confirmed user compromised involving one user",
+            "description": "An admin has selected 'Confirm user compromised' in the Risky users UI or using the riskyUsers API.",
+            "severity": "High",
+            "status": "New",
+            "owner": {
+              "objectId": null,
+              "email": null,
+              "assignedTo": null,
+              "userPrincipalName": null,
+              "ownerType": null
+            },
+            "labels": [],
+            "firstActivityTimeUtc": "1970-01-01T15:49:11Z",
+            "lastActivityTimeUtc": "1970-01-01T15:49:18Z",
+            "lastModifiedTimeUtc": "1970-01-01T15:50:03.1201611Z",
+            "createdTimeUtc": "1970-01-01T15:49:45.8866667Z",
+            "incidentNumber": 55,
+            "additionalData": {
+              "alertsCount": 2,
+              "bookmarksCount": 0,
+              "commentsCount": 0,
+              "alertProductNames": [
+                "Azure Active Directory Identity Protection"
+              ],
+              "tactics": [
+                "Persistence"
+              ],
+              "techniques": [],
+              "providerIncidentUrl": "https://security.microsoft.com/incident2/48/overview?tid=74e8674f-2bc1-53e2-a037-253251fdaeb5"
+            },
+            "relatedAnalyticRuleIds": [],
+            "incidentUrl": "https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/a82eeae9-fd9a-5ada-b848-4adbd75df656",
+            "providerName": "Microsoft XDR",
+            "providerIncidentId": "48"
+          }
+        },
+        {
+          "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/84338fb3-cb10-5ee4-a05c-d0b4bbb5bb5e",
+          "name": "84338fb3-cb10-5ee4-a05c-d0b4bbb5bb5e",
+          "etag": "\"fb949838-8126-5c1b-930a-795431239ae3\"",
+          "type": "Microsoft.SecurityInsights/Incidents",
+          "properties": {
+            "title": "Admin Submission Result Completed",
+            "description": "This alert is triggered once the admin submission result is generated or updated. -V1.0.0.2",
+            "severity": "Informational",
+            "status": "Closed",
+            "classification": "Undetermined",
+            "classificationComment": "Incident automatically resolved as all alerts in the incident were resolved. Last resolved alert ID: c0b95285-4b0e-54fc-b06b-79d20531cf23",
+            "owner": {
+              "objectId": null,
+              "email": null,
+              "assignedTo": null,
+              "userPrincipalName": null,
+              "ownerType": null
+            },
+            "labels": [],
+            "firstActivityTimeUtc": "1970-01-01T15:44:00Z",
+            "lastActivityTimeUtc": "1970-01-01T15:45:00Z",
+            "lastModifiedTimeUtc": "1970-01-01T15:45:22.0012857Z",
+            "createdTimeUtc": "1970-01-01T15:45:06.2366667Z",
+            "incidentNumber": 54,
+            "additionalData": {
+              "alertsCount": 1,
+              "bookmarksCount": 0,
+              "commentsCount": 0,
+              "alertProductNames": [
+                "Office 365 Advanced Threat Protection"
+              ],
+              "tactics": [
+                "PreAttack"
+              ],
+              "techniques": [],
+              "providerIncidentUrl": "https://security.microsoft.com/incident2/47/overview?tid=74e8674f-2bc1-53e2-a037-253251fdaeb5"
+            },
+            "relatedAnalyticRuleIds": [],
+            "incidentUrl": "https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/84338fb3-cb10-5ee4-a05c-d0b4bbb5bb5e",
+            "providerName": "Microsoft XDR",
+            "providerIncidentId": "47"
+          }
+        },
+        {
+          "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/609ab220-8efb-582b-857e-f5545fc495d1",
+          "name": "609ab220-8efb-582b-857e-f5545fc495d1",
+          "etag": "\"f2f4a335-72cf-593a-a01f-4ab86991c3a1\"",
+          "type": "Microsoft.SecurityInsights/Incidents",
+          "properties": {
+            "title": "Admin Submission Result Completed",
+            "description": "This alert is triggered once the admin submission result is generated or updated. -V1.0.0.2",
+            "severity": "Informational",
+            "status": "Closed",
+            "classification": "Undetermined",
+            "classificationComment": "Incident automatically resolved as all alerts in the incident were resolved. Last resolved alert ID: d44ab6d0-8628-566e-9f3d-c6bd52c2b8b1",
+            "owner": {
+              "objectId": null,
+              "email": null,
+              "assignedTo": null,
+              "userPrincipalName": null,
+              "ownerType": null
+            },
+            "labels": [],
+            "firstActivityTimeUtc": "1970-01-01T15:41:00Z",
+            "lastActivityTimeUtc": "1970-01-01T15:42:00Z",
+            "lastModifiedTimeUtc": "1970-01-01T15:42:06.13Z",
+            "createdTimeUtc": "1970-01-01T15:42:05.8Z",
+            "incidentNumber": 53,
+            "additionalData": {
+              "alertsCount": 1,
+              "bookmarksCount": 0,
+              "commentsCount": 0,
+              "alertProductNames": [
+                "Office 365 Advanced Threat Protection"
+              ],
+              "tactics": [
+                "PreAttack"
+              ],
+              "techniques": [],
+              "providerIncidentUrl": "https://security.microsoft.com/incident2/46/overview?tid=74e8674f-2bc1-53e2-a037-253251fdaeb5"
+            },
+            "relatedAnalyticRuleIds": [],
+            "incidentUrl": "https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/609ab220-8efb-582b-857e-f5545fc495d1",
+            "providerName": "Microsoft XDR",
+            "providerIncidentId": "46"
+          }
+        },
+        {
+          "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/dd6875f6-814d-5899-8510-3a136f48478c",
+          "name": "dd6875f6-814d-5899-8510-3a136f48478c",
+          "etag": "\"a6281a0c-8698-5a11-9051-120d33650f1a\"",
+          "type": "Microsoft.SecurityInsights/Incidents",
+          "properties": {
+            "title": "Admin Submission Result Completed",
+            "description": "This alert is triggered once the admin submission result is generated or updated. -V1.0.0.2",
+            "severity": "Informational",
+            "status": "Closed",
+            "classification": "Undetermined",
+            "classificationComment": "Incident automatically resolved as all alerts in the incident were resolved. Last resolved alert ID: d012dc6f-52ca-5fa9-8b3b-a7ff6fe9e4d0",
+            "owner": {
+              "objectId": null,
+              "email": null,
+              "assignedTo": null,
+              "userPrincipalName": null,
+              "ownerType": null
+            },
+            "labels": [],
+            "firstActivityTimeUtc": "1970-01-01T15:38:00Z",
+            "lastActivityTimeUtc": "1970-01-01T15:39:00Z",
+            "lastModifiedTimeUtc": "1970-01-01T15:39:08.0333333Z",
+            "createdTimeUtc": "1970-01-01T15:39:08.0333333Z",
+            "incidentNumber": 51,
+            "additionalData": {
+              "alertsCount": 1,
+              "bookmarksCount": 0,
+              "commentsCount": 0,
+              "alertProductNames": [
+                "Office 365 Advanced Threat Protection"
+              ],
+              "tactics": [
+                "PreAttack"
+              ],
+              "techniques": [],
+              "providerIncidentUrl": "https://security.microsoft.com/incident2/45/overview?tid=74e8674f-2bc1-53e2-a037-253251fdaeb5"
+            },
+            "relatedAnalyticRuleIds": [],
+            "incidentUrl": "https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/dd6875f6-814d-5899-8510-3a136f48478c",
+            "providerName": "Microsoft XDR",
+            "providerIncidentId": "45"
+          }
+        }
+      ],
+      "nextLink": "https://management.azure.com/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/incidents?$top=5&api-version=2025-09-01&$skipToken=H4sIAAAAAAAAAz1Qy26CQAD8l-WoB7GLwiYehl0goIsuUltseqBW14KPpBZRjP32hh6cwxwmmUfm7UZ-juX6QBjpJKFgv7a5KjF5bgbUOnUqtMi4Go2MJGWmkSacWUaSCja5FnbULGre0EMc6Ap5LtxUXmSzqmQhK1nsFrLIhrE4DmVanmWqerFQvdg_wQjnC9Y3Qm_KBpZlmYbiPrMNf8YZ9NZG_d8JhFIAro4AbCCBACUACqleICUUXjXH7AIOL8oQ1XwMFwpbFSFsh2vltewG3hjuddtaO9lyqVWAHcWH5n1s1CN3jIl31vCuOsjBQy4eO1AjS4-YugEExafmOUiXfOcHvSbsRvZf7X09i5ue5fjUGZq0T7pkn18esus8maZwKLnf3_8AJbv1YXMBAAA="
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_incident_list",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "5",
+          "api-version": "2025-09-01"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://management.azure.com",
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "authority_host": "https://login.microsoftonline.com",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "WorkspaceSubscriptionId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+          "WorkspaceResourceGroup": "example",
+          "WorkspaceName": "example",
+          "verify_ssl": true
+        },
+        "params": {
+          "$top": 5
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "value": [
+            {
+              "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/fbfb99fa-8638-50fa-8d5b-b6cd76989126",
+              "name": "fbfb99fa-8638-50fa-8d5b-b6cd76989126",
+              "etag": "\"e39f74a3-4673-5ae2-b44f-c8ac1007ae38\"",
+              "type": "Microsoft.SecurityInsights/Incidents",
+              "properties": {
+                "title": "mockpack throwaway incident",
+                "severity": "Low",
+                "status": "New",
+                "owner": {
+                  "objectId": null,
+                  "email": null,
+                  "assignedTo": null,
+                  "userPrincipalName": null,
+                  "ownerType": null
+                },
+                "labels": [],
+                "lastModifiedTimeUtc": "1970-01-01T15:57:05.8287094Z",
+                "createdTimeUtc": "1970-01-01T15:57:05.8287094Z",
+                "incidentNumber": 58,
+                "additionalData": {
+                  "alertsCount": 0,
+                  "bookmarksCount": 0,
+                  "commentsCount": 0,
+                  "alertProductNames": [],
+                  "tactics": [],
+                  "techniques": []
+                },
+                "relatedAnalyticRuleIds": [],
+                "incidentUrl": "https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/fbfb99fa-8638-50fa-8d5b-b6cd76989126",
+                "providerName": "Azure Sentinel",
+                "providerIncidentId": "58"
+              }
+            },
+            {
+              "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/a82eeae9-fd9a-5ada-b848-4adbd75df656",
+              "name": "a82eeae9-fd9a-5ada-b848-4adbd75df656",
+              "etag": "\"e19ba1a1-fc65-5a29-887f-f015a3a6a755\"",
+              "type": "Microsoft.SecurityInsights/Incidents",
+              "properties": {
+                "title": "Admin confirmed user compromised involving one user",
+                "description": "An admin has selected 'Confirm user compromised' in the Risky users UI or using the riskyUsers API.",
+                "severity": "High",
+                "status": "New",
+                "owner": {
+                  "objectId": null,
+                  "email": null,
+                  "assignedTo": null,
+                  "userPrincipalName": null,
+                  "ownerType": null
+                },
+                "labels": [],
+                "firstActivityTimeUtc": "1970-01-01T15:49:11Z",
+                "lastActivityTimeUtc": "1970-01-01T15:49:18Z",
+                "lastModifiedTimeUtc": "1970-01-01T15:50:03.1201611Z",
+                "createdTimeUtc": "1970-01-01T15:49:45.8866667Z",
+                "incidentNumber": 55,
+                "additionalData": {
+                  "alertsCount": 2,
+                  "bookmarksCount": 0,
+                  "commentsCount": 0,
+                  "alertProductNames": [
+                    "Azure Active Directory Identity Protection"
+                  ],
+                  "tactics": [
+                    "Persistence"
+                  ],
+                  "techniques": [],
+                  "providerIncidentUrl": "https://security.microsoft.com/incident2/48/overview?tid=74e8674f-2bc1-53e2-a037-253251fdaeb5"
+                },
+                "relatedAnalyticRuleIds": [],
+                "incidentUrl": "https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/a82eeae9-fd9a-5ada-b848-4adbd75df656",
+                "providerName": "Microsoft XDR",
+                "providerIncidentId": "48"
+              }
+            },
+            {
+              "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/84338fb3-cb10-5ee4-a05c-d0b4bbb5bb5e",
+              "name": "84338fb3-cb10-5ee4-a05c-d0b4bbb5bb5e",
+              "etag": "\"fb949838-8126-5c1b-930a-795431239ae3\"",
+              "type": "Microsoft.SecurityInsights/Incidents",
+              "properties": {
+                "title": "Admin Submission Result Completed",
+                "description": "This alert is triggered once the admin submission result is generated or updated. -V1.0.0.2",
+                "severity": "Informational",
+                "status": "Closed",
+                "classification": "Undetermined",
+                "classificationComment": "Incident automatically resolved as all alerts in the incident were resolved. Last resolved alert ID: c0b95285-4b0e-54fc-b06b-79d20531cf23",
+                "owner": {
+                  "objectId": null,
+                  "email": null,
+                  "assignedTo": null,
+                  "userPrincipalName": null,
+                  "ownerType": null
+                },
+                "labels": [],
+                "firstActivityTimeUtc": "1970-01-01T15:44:00Z",
+                "lastActivityTimeUtc": "1970-01-01T15:45:00Z",
+                "lastModifiedTimeUtc": "1970-01-01T15:45:22.0012857Z",
+                "createdTimeUtc": "1970-01-01T15:45:06.2366667Z",
+                "incidentNumber": 54,
+                "additionalData": {
+                  "alertsCount": 1,
+                  "bookmarksCount": 0,
+                  "commentsCount": 0,
+                  "alertProductNames": [
+                    "Office 365 Advanced Threat Protection"
+                  ],
+                  "tactics": [
+                    "PreAttack"
+                  ],
+                  "techniques": [],
+                  "providerIncidentUrl": "https://security.microsoft.com/incident2/47/overview?tid=74e8674f-2bc1-53e2-a037-253251fdaeb5"
+                },
+                "relatedAnalyticRuleIds": [],
+                "incidentUrl": "https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/84338fb3-cb10-5ee4-a05c-d0b4bbb5bb5e",
+                "providerName": "Microsoft XDR",
+                "providerIncidentId": "47"
+              }
+            },
+            {
+              "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/609ab220-8efb-582b-857e-f5545fc495d1",
+              "name": "609ab220-8efb-582b-857e-f5545fc495d1",
+              "etag": "\"f2f4a335-72cf-593a-a01f-4ab86991c3a1\"",
+              "type": "Microsoft.SecurityInsights/Incidents",
+              "properties": {
+                "title": "Admin Submission Result Completed",
+                "description": "This alert is triggered once the admin submission result is generated or updated. -V1.0.0.2",
+                "severity": "Informational",
+                "status": "Closed",
+                "classification": "Undetermined",
+                "classificationComment": "Incident automatically resolved as all alerts in the incident were resolved. Last resolved alert ID: d44ab6d0-8628-566e-9f3d-c6bd52c2b8b1",
+                "owner": {
+                  "objectId": null,
+                  "email": null,
+                  "assignedTo": null,
+                  "userPrincipalName": null,
+                  "ownerType": null
+                },
+                "labels": [],
+                "firstActivityTimeUtc": "1970-01-01T15:41:00Z",
+                "lastActivityTimeUtc": "1970-01-01T15:42:00Z",
+                "lastModifiedTimeUtc": "1970-01-01T15:42:06.13Z",
+                "createdTimeUtc": "1970-01-01T15:42:05.8Z",
+                "incidentNumber": 53,
+                "additionalData": {
+                  "alertsCount": 1,
+                  "bookmarksCount": 0,
+                  "commentsCount": 0,
+                  "alertProductNames": [
+                    "Office 365 Advanced Threat Protection"
+                  ],
+                  "tactics": [
+                    "PreAttack"
+                  ],
+                  "techniques": [],
+                  "providerIncidentUrl": "https://security.microsoft.com/incident2/46/overview?tid=74e8674f-2bc1-53e2-a037-253251fdaeb5"
+                },
+                "relatedAnalyticRuleIds": [],
+                "incidentUrl": "https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/609ab220-8efb-582b-857e-f5545fc495d1",
+                "providerName": "Microsoft XDR",
+                "providerIncidentId": "46"
+              }
+            },
+            {
+              "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/dd6875f6-814d-5899-8510-3a136f48478c",
+              "name": "dd6875f6-814d-5899-8510-3a136f48478c",
+              "etag": "\"a6281a0c-8698-5a11-9051-120d33650f1a\"",
+              "type": "Microsoft.SecurityInsights/Incidents",
+              "properties": {
+                "title": "Admin Submission Result Completed",
+                "description": "This alert is triggered once the admin submission result is generated or updated. -V1.0.0.2",
+                "severity": "Informational",
+                "status": "Closed",
+                "classification": "Undetermined",
+                "classificationComment": "Incident automatically resolved as all alerts in the incident were resolved. Last resolved alert ID: d012dc6f-52ca-5fa9-8b3b-a7ff6fe9e4d0",
+                "owner": {
+                  "objectId": null,
+                  "email": null,
+                  "assignedTo": null,
+                  "userPrincipalName": null,
+                  "ownerType": null
+                },
+                "labels": [],
+                "firstActivityTimeUtc": "1970-01-01T15:38:00Z",
+                "lastActivityTimeUtc": "1970-01-01T15:39:00Z",
+                "lastModifiedTimeUtc": "1970-01-01T15:39:08.0333333Z",
+                "createdTimeUtc": "1970-01-01T15:39:08.0333333Z",
+                "incidentNumber": 51,
+                "additionalData": {
+                  "alertsCount": 1,
+                  "bookmarksCount": 0,
+                  "commentsCount": 0,
+                  "alertProductNames": [
+                    "Office 365 Advanced Threat Protection"
+                  ],
+                  "tactics": [
+                    "PreAttack"
+                  ],
+                  "techniques": [],
+                  "providerIncidentUrl": "https://security.microsoft.com/incident2/45/overview?tid=74e8674f-2bc1-53e2-a037-253251fdaeb5"
+                },
+                "relatedAnalyticRuleIds": [],
+                "incidentUrl": "https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/dd6875f6-814d-5899-8510-3a136f48478c",
+                "providerName": "Microsoft XDR",
+                "providerIncidentId": "45"
+              }
+            }
+          ],
+          "nextLink": "https://management.azure.com/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/incidents?$top=5&api-version=2025-09-01&$skipToken=H4sIAAAAAAAAAz1Qy26CQAD8l-WoB7GLwiYehl0goIsuUltseqBW14KPpBZRjP32hh6cwxwmmUfm7UZ-juX6QBjpJKFgv7a5KjF5bgbUOnUqtMi4Go2MJGWmkSacWUaSCja5FnbULGre0EMc6Ap5LtxUXmSzqmQhK1nsFrLIhrE4DmVanmWqerFQvdg_wQjnC9Y3Qm_KBpZlmYbiPrMNf8YZ9NZG_d8JhFIAro4AbCCBACUACqleICUUXjXH7AIOL8oQ1XwMFwpbFSFsh2vltewG3hjuddtaO9lyqVWAHcWH5n1s1CN3jIl31vCuOsjBQy4eO1AjS4-YugEExafmOUiXfOcHvSbsRvZf7X09i5ue5fjUGZq0T7pkn18esus8maZwKLnf3_8AJbv1YXMBAAA="
+        },
+        "error": null
+      }
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "name": "get_all_incident_relations err-401 step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/74e8674f-2bc1-53e2-a037-253251fdaeb5/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "cb87f986-88f5-558b-ae95-af7d75866efe"
+    },
+    "jsonBody": {
+      "error": "invalid_client",
+      "error_description": "AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret ID, for a secret added to app 'accf5738-e026-56c9-a18d-57cc12d2e2b0'. Trace ID: cb87f986-88f5-558b-ae95-af7d75866efe Correlation ID: 6f6c42c0-e02b-55b0-b0e7-bcfe2ae7e596 Timestamp: 1970-01-01 15:57:57Z",
+      "error_codes": [
+        7000215
+      ],
+      "timestamp": "1970-01-01 15:57:57Z",
+      "trace_id": "cb87f986-88f5-558b-ae95-af7d75866efe",
+      "correlation_id": "6f6c42c0-e02b-55b0-b0e7-bcfe2ae7e596",
+      "error_uri": "https://login.microsoftonline.com/error?code=7000215"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_all_incident_relations",
+      "case": "err-401",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=accf5738-e026-56c9-a18d-57cc12d2e2b0&client_secret=REDACTED&scope=https%3A%2F%2Fmanagement.azure.com%2F.default"
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://management.azure.com",
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "authority_host": "https://login.microsoftonline.com",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "WorkspaceSubscriptionId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+          "WorkspaceResourceGroup": "example",
+          "WorkspaceName": "example",
+          "verify_ssl": true
+        },
+        "params": {
+          "incidentId": "ee9474cf-6ab0-5180-8f09-65d5157d6add",
+          "$top": 1
+        },
+        "variant": "401",
+        "data_class": "tenant",
+        "note": "Wrong client secret: the token endpoint refuses it",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Token request failed (HTTP 401): invalid_client: AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret ID, for a secret added to app 'accf5738-e026-56c9-a18d-57cc12d2e2b0'. Trace ID: cb87f986-88f5-558b-ae95-af7d75866efe Correlation ID: 6f6c42c0-e02b-55b0-b0e7-bcfe2ae7e596 Timestamp: 1970-01-01 15:57:57Z"
+        }
+      }
+    }
+  }
+}

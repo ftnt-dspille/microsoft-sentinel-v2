@@ -1,0 +1,49 @@
+{
+  "name": "create_threat_intelligence_indicator err-403 step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/threatIntelligence/main/createIndicator",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2025-09-01"
+      }
+    }
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "af0ff6fc-deb2-5e54-9cab-b7ff964b6b2b"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "AuthorizationFailed",
+        "message": "The client 'feae39ad-7da2-523f-84c3-555920371530' with object id '097dc5ee-2b83-53c2-b981-fe8b28498d50' does not have authorization to perform action 'Microsoft.SecurityInsights/threatIntelligence/createIndicator/action' over scope '/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/threatIntelligence/main' or the scope is invalid. If access was recently granted, please refresh your credentials."
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_threat_intelligence_indicator",
+      "case": "err-403",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2025-09-01"
+        },
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"kind\": \"indicator\", \"properties\": {\"displayName\": \"x\", \"patternType\": \"domain-name\", \"source\": \"x\"}}"
+      }
+    }
+  },
+  "scenarioName": "create_threat_intelligence_indicator--err-403",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -1,0 +1,229 @@
+{
+  "name": "get_all_threat_intelligence_indicators ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/threatIntelligence/main/indicators",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "5"
+      },
+      "api-version": {
+        "equalTo": "2025-09-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "bca73434-54fa-5be6-bbf8-3b39ac413f9b"
+    },
+    "jsonBody": {
+      "value": [
+        {
+          "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/threatIntelligence/main/indicators/aefebb93-d4b4-5743-be70-3e423a3f65ef",
+          "name": "aefebb93-d4b4-5743-be70-3e423a3f65ef",
+          "etag": "\"15a44a6b-73a5-5448-8b3f-40bcc4f83d81\"",
+          "type": "Microsoft.SecurityInsights/threatIntelligence/main/indicators",
+          "kind": "indicator",
+          "properties": {
+            "confidence": 10,
+            "created": "1970-01-01T15:54:10.5210895Z",
+            "extensions": {
+              "sentinel-ext": {
+                "severity": null
+              }
+            },
+            "externalId": "indicator--06ce5f12-e1e4-5e88-a769-3fb4b8384a5e",
+            "labels": [],
+            "lastUpdatedTimeUtc": "1970-01-01T15:57:46.6125781Z",
+            "source": "mockpack",
+            "threatIntelligenceTags": [],
+            "displayName": "mockpack-throwaway-indicator",
+            "description": "throwaway",
+            "parsedPattern": [
+              {
+                "patternTypeKey": "domain-name",
+                "patternTypeValues": [
+                  {
+                    "valueType": "domain-name",
+                    "value": "mockpack-throwaway.example.com"
+                  }
+                ]
+              }
+            ],
+            "pattern": "[domain-name:value = 'mockpack-throwaway.example.com']",
+            "patternType": "domain-name",
+            "validFrom": "1970-01-01T00:00:00",
+            "validUntil": "1970-01-01T15:57:46.6125785Z"
+          }
+        },
+        {
+          "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/threatIntelligence/main/indicators/6e56d71b-1323-5c4b-be35-1f4a121a00ca",
+          "name": "6e56d71b-1323-5c4b-be35-1f4a121a00ca",
+          "etag": "\"fa59af81-4f73-545a-97bd-5ba37ad4c60f\"",
+          "type": "Microsoft.SecurityInsights/threatIntelligence/main/indicators",
+          "kind": "indicator",
+          "properties": {
+            "confidence": 50,
+            "created": "1970-01-01T16:07:04.2876739Z",
+            "extensions": {
+              "sentinel-ext": {
+                "severity": null
+              }
+            },
+            "externalId": "indicator--c07b3c79-c8fc-5d81-aea8-bab0800293d5",
+            "labels": [
+              "lab"
+            ],
+            "lastUpdatedTimeUtc": "1970-01-01T16:27:48.0999313Z",
+            "source": "Microsoft Sentinel",
+            "threatIntelligenceTags": [
+              "lab"
+            ],
+            "displayName": "example indicator",
+            "parsedPattern": [
+              {
+                "patternTypeKey": "domain-name",
+                "patternTypeValues": [
+                  {
+                    "valueType": "domain-name",
+                    "value": "example.com"
+                  }
+                ]
+              }
+            ],
+            "pattern": "[domain-name:value = 'example.com']",
+            "patternType": "domain-name",
+            "validFrom": "1970-01-01T00:00:00Z",
+            "validUntil": "1970-01-01T16:27:48.0999317Z"
+          }
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_all_threat_intelligence_indicators",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "5",
+          "api-version": "2025-09-01"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://management.azure.com",
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "authority_host": "https://login.microsoftonline.com",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "WorkspaceSubscriptionId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+          "WorkspaceResourceGroup": "example",
+          "WorkspaceName": "example",
+          "verify_ssl": true
+        },
+        "params": {
+          "$top": 5
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "value": [
+            {
+              "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/threatIntelligence/main/indicators/aefebb93-d4b4-5743-be70-3e423a3f65ef",
+              "name": "aefebb93-d4b4-5743-be70-3e423a3f65ef",
+              "etag": "\"15a44a6b-73a5-5448-8b3f-40bcc4f83d81\"",
+              "type": "Microsoft.SecurityInsights/threatIntelligence/main/indicators",
+              "kind": "indicator",
+              "properties": {
+                "confidence": 10,
+                "created": "1970-01-01T15:54:10.5210895Z",
+                "extensions": {
+                  "sentinel-ext": {
+                    "severity": null
+                  }
+                },
+                "externalId": "indicator--06ce5f12-e1e4-5e88-a769-3fb4b8384a5e",
+                "labels": [],
+                "lastUpdatedTimeUtc": "1970-01-01T15:57:46.6125781Z",
+                "source": "mockpack",
+                "threatIntelligenceTags": [],
+                "displayName": "person-330a6d69",
+                "description": "throwaway",
+                "parsedPattern": [
+                  {
+                    "patternTypeKey": "domain-name",
+                    "patternTypeValues": [
+                      {
+                        "valueType": "domain-name",
+                        "value": "mockpack-throwaway.example.com"
+                      }
+                    ]
+                  }
+                ],
+                "pattern": "[domain-name:value = 'mockpack-throwaway.example.com']",
+                "patternType": "domain-name",
+                "validFrom": "1970-01-01T00:00:00",
+                "validUntil": "1970-01-01T15:57:46.6125785Z"
+              }
+            },
+            {
+              "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/threatIntelligence/main/indicators/6e56d71b-1323-5c4b-be35-1f4a121a00ca",
+              "name": "6e56d71b-1323-5c4b-be35-1f4a121a00ca",
+              "etag": "\"fa59af81-4f73-545a-97bd-5ba37ad4c60f\"",
+              "type": "Microsoft.SecurityInsights/threatIntelligence/main/indicators",
+              "kind": "indicator",
+              "properties": {
+                "confidence": 50,
+                "created": "1970-01-01T16:07:04.2876739Z",
+                "extensions": {
+                  "sentinel-ext": {
+                    "severity": null
+                  }
+                },
+                "externalId": "indicator--c07b3c79-c8fc-5d81-aea8-bab0800293d5",
+                "labels": [
+                  "lab"
+                ],
+                "lastUpdatedTimeUtc": "1970-01-01T16:27:48.0999313Z",
+                "source": "Microsoft Sentinel",
+                "threatIntelligenceTags": [
+                  "lab"
+                ],
+                "displayName": "person-72567e87",
+                "parsedPattern": [
+                  {
+                    "patternTypeKey": "domain-name",
+                    "patternTypeValues": [
+                      {
+                        "valueType": "domain-name",
+                        "value": "example.com"
+                      }
+                    ]
+                  }
+                ],
+                "pattern": "[domain-name:value = 'example.com']",
+                "patternType": "domain-name",
+                "validFrom": "1970-01-01T00:00:00Z",
+                "validUntil": "1970-01-01T16:27:48.0999317Z"
+              }
+            }
+          ]
+        },
+        "error": null
+      }
+    }
+  }
+}

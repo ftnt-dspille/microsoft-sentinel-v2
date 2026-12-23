@@ -1,0 +1,137 @@
+{
+  "name": "create_threat_intelligence_indicator ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/threatIntelligence/main/createIndicator",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2025-09-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "ff011654-4407-5338-87c8-860e679239d7"
+    },
+    "jsonBody": {
+      "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/threatIntelligence/main/indicators/aefebb93-d4b4-5743-be70-3e423a3f65ef",
+      "name": "aefebb93-d4b4-5743-be70-3e423a3f65ef",
+      "etag": "\"15a44a6b-73a5-5448-8b3f-40bcc4f83d81\"",
+      "type": "Microsoft.SecurityInsights/threatIntelligence/main/indicators",
+      "kind": "indicator",
+      "properties": {
+        "confidence": 10,
+        "created": "1970-01-01T15:54:10.5210895Z",
+        "extensions": {
+          "sentinel-ext": {
+            "severity": null
+          }
+        },
+        "externalId": "indicator--06ce5f12-e1e4-5e88-a769-3fb4b8384a5e",
+        "lastUpdatedTimeUtc": "1970-01-01T15:57:46.6125781Z",
+        "source": "mockpack",
+        "displayName": "mockpack-throwaway-indicator",
+        "description": "throwaway",
+        "parsedPattern": [
+          {
+            "patternTypeKey": "domain-name",
+            "patternTypeValues": [
+              {
+                "valueType": "domain-name",
+                "value": "mockpack-throwaway.example.com"
+              }
+            ]
+          }
+        ],
+        "pattern": "[domain-name:value = 'mockpack-throwaway.example.com']",
+        "patternType": "domain-name",
+        "validFrom": "1970-01-01T00:00:00",
+        "validUntil": "1970-01-01T15:57:46.6125785Z"
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_threat_intelligence_indicator",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2025-09-01"
+        },
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"kind\": \"indicator\", \"properties\": {\"confidence\": 10, \"description\": \"throwaway\", \"displayName\": \"mockpack-throwaway-indicator\", \"patternType\": \"domain-name\", \"pattern\": \"[domain-name:value = 'mockpack-throwaway.example.com']\", \"source\": \"mockpack\"}}"
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://management.azure.com",
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "authority_host": "https://login.microsoftonline.com",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "WorkspaceSubscriptionId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+          "WorkspaceResourceGroup": "example",
+          "WorkspaceName": "example",
+          "verify_ssl": true
+        },
+        "params": {
+          "displayName": "person-330a6d69",
+          "patternType": "Domain Name",
+          "source": "mockpack",
+          "pattern": "mockpack-throwaway.example.com",
+          "confidence": 10,
+          "description": "throwaway"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/threatIntelligence/main/indicators/aefebb93-d4b4-5743-be70-3e423a3f65ef",
+          "name": "aefebb93-d4b4-5743-be70-3e423a3f65ef",
+          "etag": "\"15a44a6b-73a5-5448-8b3f-40bcc4f83d81\"",
+          "type": "Microsoft.SecurityInsights/threatIntelligence/main/indicators",
+          "kind": "indicator",
+          "properties": {
+            "confidence": 10,
+            "created": "1970-01-01T15:54:10.5210895Z",
+            "extensions": {
+              "sentinel-ext": {
+                "severity": null
+              }
+            },
+            "externalId": "indicator--06ce5f12-e1e4-5e88-a769-3fb4b8384a5e",
+            "lastUpdatedTimeUtc": "1970-01-01T15:57:46.6125781Z",
+            "source": "mockpack",
+            "displayName": "person-330a6d69",
+            "description": "throwaway",
+            "parsedPattern": [
+              {
+                "patternTypeKey": "domain-name",
+                "patternTypeValues": [
+                  {
+                    "valueType": "domain-name",
+                    "value": "mockpack-throwaway.example.com"
+                  }
+                ]
+              }
+            ],
+            "pattern": "[domain-name:value = 'mockpack-throwaway.example.com']",
+            "patternType": "domain-name",
+            "validFrom": "1970-01-01T00:00:00",
+            "validUntil": "1970-01-01T15:57:46.6125785Z"
+          }
+        },
+        "error": null
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "name": "get_watchlist_item err-404 step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/watchlists/mockpackthrowaway/watchlistItems/ee9474cf-6ab0-5180-8f09-65d5157d6add",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2025-09-01"
+      }
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "10130c6d-f3b7-50c6-9086-92bab4b1c5b5"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "404",
+        "message": "Resource 'ee9474cf-6ab0-5180-8f09-65d5157d6add' does not exist"
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_watchlist_item",
+      "case": "err-404",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2025-09-01"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://management.azure.com",
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "authority_host": "https://login.microsoftonline.com",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "WorkspaceSubscriptionId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+          "WorkspaceResourceGroup": "example",
+          "WorkspaceName": "example",
+          "verify_ssl": true
+        },
+        "params": {
+          "watchlistAlias": "mockpackthrowaway",
+          "watchlistItemId": "ee9474cf-6ab0-5180-8f09-65d5157d6add"
+        },
+        "variant": "404",
+        "data_class": "tenant",
+        "note": "",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "HTTP 404 GET: 404: Resource 'ee9474cf-6ab0-5180-8f09-65d5157d6add' does not exist"
+        }
+      }
+    }
+  }
+}

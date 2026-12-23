@@ -1,0 +1,141 @@
+{
+  "name": "get_incident_list ok-paged step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/incidents",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "1"
+      },
+      "api-version": {
+        "equalTo": "2025-09-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "5fa8ce08-d416-5326-91f9-4f062b5a63ae"
+    },
+    "jsonBody": {
+      "value": [
+        {
+          "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/fbfb99fa-8638-50fa-8d5b-b6cd76989126",
+          "name": "fbfb99fa-8638-50fa-8d5b-b6cd76989126",
+          "etag": "\"e39f74a3-4673-5ae2-b44f-c8ac1007ae38\"",
+          "type": "Microsoft.SecurityInsights/Incidents",
+          "properties": {
+            "title": "mockpack throwaway incident",
+            "severity": "Low",
+            "status": "New",
+            "owner": {
+              "objectId": null,
+              "email": null,
+              "assignedTo": null,
+              "userPrincipalName": null,
+              "ownerType": null
+            },
+            "labels": [],
+            "lastModifiedTimeUtc": "1970-01-01T15:57:05.8287094Z",
+            "createdTimeUtc": "1970-01-01T15:57:05.8287094Z",
+            "incidentNumber": 58,
+            "additionalData": {
+              "alertsCount": 0,
+              "bookmarksCount": 0,
+              "commentsCount": 0,
+              "alertProductNames": [],
+              "tactics": [],
+              "techniques": []
+            },
+            "relatedAnalyticRuleIds": [],
+            "incidentUrl": "https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/fbfb99fa-8638-50fa-8d5b-b6cd76989126",
+            "providerName": "Azure Sentinel",
+            "providerIncidentId": "58"
+          }
+        }
+      ],
+      "nextLink": "https://management.azure.com/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/incidents?$top=1&api-version=2025-09-01&$skipToken=H4sIAAAAAAAAAz1Qy26CQAD8l-Woh2IXgU08DLsrAV3pUkqLTQ_U6lp8JW0Rxdhvb-jBOcxhknlkXi_k57BZ7gkjvTQS7NezFxtMn9ohdXe9Gh0KrkcjK82YbWUpZ7aVZoJNz5UXt3nDW7qfhaZGWYogUyfVLmpVqVpV21xVhTurjKuy4phkykmEHM7yb1jRY84GViQTNnQcx7Y0HzPPGj9wBrP20Px3ApESQGBiACsoIMQGAIXSz1AKGi-G4-EEDhkXiBs-QQCNtY4RdcONlh0HoZwgOK87a6-Yz40OsaV4N3yAlb7lTjCVRwN5NmEJHnFx24EGRXZAEoQQFB-GlyB98lXuzZKwC9l9dvfdOdyWjj-mvmvTAemTXXm6yYF_b9vCp-R6ffsD7TIDL3MBAAA="
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_incident_list",
+      "case": "ok-paged",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "1",
+          "api-version": "2025-09-01"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://management.azure.com",
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "authority_host": "https://login.microsoftonline.com",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "WorkspaceSubscriptionId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+          "WorkspaceResourceGroup": "example",
+          "WorkspaceName": "example",
+          "verify_ssl": true
+        },
+        "params": {
+          "$top": 1
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "Returns nextLink",
+        "result": {
+          "value": [
+            {
+              "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/fbfb99fa-8638-50fa-8d5b-b6cd76989126",
+              "name": "fbfb99fa-8638-50fa-8d5b-b6cd76989126",
+              "etag": "\"e39f74a3-4673-5ae2-b44f-c8ac1007ae38\"",
+              "type": "Microsoft.SecurityInsights/Incidents",
+              "properties": {
+                "title": "mockpack throwaway incident",
+                "severity": "Low",
+                "status": "New",
+                "owner": {
+                  "objectId": null,
+                  "email": null,
+                  "assignedTo": null,
+                  "userPrincipalName": null,
+                  "ownerType": null
+                },
+                "labels": [],
+                "lastModifiedTimeUtc": "1970-01-01T15:57:05.8287094Z",
+                "createdTimeUtc": "1970-01-01T15:57:05.8287094Z",
+                "incidentNumber": 58,
+                "additionalData": {
+                  "alertsCount": 0,
+                  "bookmarksCount": 0,
+                  "commentsCount": 0,
+                  "alertProductNames": [],
+                  "tactics": [],
+                  "techniques": []
+                },
+                "relatedAnalyticRuleIds": [],
+                "incidentUrl": "https://portal.azure.com/#asset/Microsoft_Azure_Security_Insights/Incident/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/fbfb99fa-8638-50fa-8d5b-b6cd76989126",
+                "providerName": "Azure Sentinel",
+                "providerIncidentId": "58"
+              }
+            }
+          ],
+          "nextLink": "https://management.azure.com/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/incidents?$top=1&api-version=2025-09-01&$skipToken=H4sIAAAAAAAAAz1Qy26CQAD8l-Woh2IXgU08DLsrAV3pUkqLTQ_U6lp8JW0Rxdhvb-jBOcxhknlkXi_k57BZ7gkjvTQS7NezFxtMn9ohdXe9Gh0KrkcjK82YbWUpZ7aVZoJNz5UXt3nDW7qfhaZGWYogUyfVLmpVqVpV21xVhTurjKuy4phkykmEHM7yb1jRY84GViQTNnQcx7Y0HzPPGj9wBrP20Px3ApESQGBiACsoIMQGAIXSz1AKGi-G4-EEDhkXiBs-QQCNtY4RdcONlh0HoZwgOK87a6-Yz40OsaV4N3yAlb7lTjCVRwN5NmEJHnFx24EGRXZAEoQQFB-GlyB98lXuzZKwC9l9dvfdOdyWjj-mvmvTAemTXXm6yYF_b9vCp-R6ffsD7TIDL3MBAAA="
+        },
+        "error": null
+      }
+    }
+  }
+}

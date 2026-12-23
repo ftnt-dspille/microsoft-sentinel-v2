@@ -1,0 +1,147 @@
+{
+  "name": "create_watchlist ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "PUT",
+    "urlPath": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/watchlists/mockpackthrowaway",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2025-09-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "928e29f3-d55c-5784-970d-8edec35f6c6c"
+    },
+    "jsonBody": {
+      "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Watchlists/mockpackthrowaway",
+      "name": "mockpackthrowaway",
+      "etag": "\"d2c21da6-3025-5693-bc7b-45168c5085a3\"",
+      "type": "Microsoft.SecurityInsights/Watchlists",
+      "systemData": {
+        "createdAt": "1970-01-01T15:57:19.1060781Z",
+        "createdBy": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+        "createdByType": "Application",
+        "lastModifiedAt": "1970-01-01T15:57:19.1060781Z",
+        "lastModifiedBy": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+        "lastModifiedByType": "Application"
+      },
+      "properties": {
+        "watchlistId": "c35cc069-4c72-593d-95d2-e835efaffbc4",
+        "displayName": "mockpack throwaway watchlist",
+        "provider": "Custom",
+        "source": "Local file",
+        "itemsSearchKey": "Account",
+        "created": "1970-01-01T15:57:19.1060781+00:00",
+        "updated": "1970-01-01T15:57:19.1060781+00:00",
+        "createdBy": {
+          "objectId": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+          "name": "accf5738-e026-56c9-a18d-57cc12d2e2b0"
+        },
+        "updatedBy": {
+          "objectId": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+          "name": "accf5738-e026-56c9-a18d-57cc12d2e2b0"
+        },
+        "description": "throwaway",
+        "watchlistType": "watchlist",
+        "watchlistAlias": "mockpackthrowaway",
+        "isDeleted": false,
+        "labels": [],
+        "tenantId": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+        "numberOfLinesToSkip": 0,
+        "sasUri": "",
+        "watchlistCategory": "General",
+        "watchlistKind": "Regular"
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "create_watchlist",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2025-09-01"
+        },
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"properties\": {\"displayName\": \"mockpack throwaway watchlist\", \"itemsSearchKey\": \"Account\", \"provider\": \"Custom\", \"source\": \"Local file\", \"description\": \"throwaway\"}}"
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://management.azure.com",
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "authority_host": "https://login.microsoftonline.com",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "WorkspaceSubscriptionId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+          "WorkspaceResourceGroup": "example",
+          "WorkspaceName": "example",
+          "verify_ssl": true
+        },
+        "params": {
+          "watchlistAlias": "mockpackthrowaway",
+          "displayName": "person-03c507e2",
+          "itemsSearchKey": "Account",
+          "provider": "Custom",
+          "source": "Local file",
+          "description": "throwaway"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Watchlists/mockpackthrowaway",
+          "name": "mockpackthrowaway",
+          "etag": "\"d2c21da6-3025-5693-bc7b-45168c5085a3\"",
+          "type": "Microsoft.SecurityInsights/Watchlists",
+          "systemData": {
+            "createdAt": "1970-01-01T15:57:19.1060781Z",
+            "createdBy": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+            "createdByType": "Application",
+            "lastModifiedAt": "1970-01-01T15:57:19.1060781Z",
+            "lastModifiedBy": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+            "lastModifiedByType": "Application"
+          },
+          "properties": {
+            "watchlistId": "c35cc069-4c72-593d-95d2-e835efaffbc4",
+            "displayName": "person-03c507e2",
+            "provider": "Custom",
+            "source": "Local file",
+            "itemsSearchKey": "Account",
+            "created": "1970-01-01T15:57:19.1060781+00:00",
+            "updated": "1970-01-01T15:57:19.1060781+00:00",
+            "createdBy": {
+              "objectId": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+              "name": "accf5738-e026-56c9-a18d-57cc12d2e2b0"
+            },
+            "updatedBy": {
+              "objectId": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+              "name": "accf5738-e026-56c9-a18d-57cc12d2e2b0"
+            },
+            "description": "throwaway",
+            "watchlistType": "watchlist",
+            "watchlistAlias": "mockpackthrowaway",
+            "isDeleted": false,
+            "labels": [],
+            "tenantId": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+            "numberOfLinesToSkip": 0,
+            "sasUri": "",
+            "watchlistCategory": "General",
+            "watchlistKind": "Regular"
+          }
+        },
+        "error": null
+      }
+    }
+  }
+}

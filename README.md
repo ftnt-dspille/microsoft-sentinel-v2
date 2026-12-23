@@ -22,6 +22,7 @@ in-process until shortly before expiry.
 |---|---|
 | ARM endpoint URL | `https://management.azure.com` (default) |
 | Authority host | `https://login.microsoftonline.com` (default) |
+| ARM endpoint URL, Authority host | leave the defaults for the real service; set to a mock server URL for demos and tests |
 | Tenant ID | `<tenant-id>` |
 | Client ID | `<client-id>` |
 | Client Secret | the app's secret value |
@@ -137,3 +138,5 @@ reason for each synthetic mock.
 
 `scripts/package.sh` builds `dist/microsoft-sentinel-v2-<version>.tgz` with a single top-level
 `microsoft-sentinel-v2/` directory.
+
+The exact permission each operation needs, with the requests it makes: [docs/permissions.md](docs/permissions.md).

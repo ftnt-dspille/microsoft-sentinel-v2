@@ -1,7 +1,7 @@
 {
   "name": "microsoft-sentinel-v2",
   "label": "Microsoft Sentinel",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Microsoft Sentinel connector v2: manage incidents, incident comments and relations, alerts, entities and bookmarks, threat intelligence indicators and watchlists (with items) through the Azure Resource Manager Microsoft.SecurityInsights API. Authenticates with a Microsoft Entra ID app registration (client credentials). Grant the app Microsoft Sentinel Contributor on the workspace. Includes Execute API Request, which calls any ARM endpoint with the connector's credentials.",
   "publisher": "Fortinet",
   "cs_approved": false,
@@ -19,8 +19,8 @@
         "title": "ARM endpoint URL",
         "name": "resource",
         "type": "text",
-        "description": "Azure Resource Manager endpoint. Leave the default unless you use a sovereign cloud.",
-        "tooltip": "Azure Resource Manager endpoint. Leave the default unless you use a sovereign cloud.",
+        "description": "Azure Resource Manager endpoint. Leave the default unless you use a sovereign cloud; set to a mock server URL for demos and tests.",
+        "tooltip": "Azure Resource Manager endpoint. Leave the default unless you use a sovereign cloud; set to a mock server URL for demos and tests.",
         "placeholder": "https://management.azure.com",
         "value": "https://management.azure.com",
         "required": true,
@@ -44,8 +44,8 @@
         "required": false,
         "editable": true,
         "visible": true,
-        "description": "Microsoft Entra ID login endpoint. Leave the default unless you use a sovereign cloud.",
-        "tooltip": "Microsoft Entra ID login endpoint.",
+        "description": "Microsoft Entra ID login endpoint. Leave the default unless you use a sovereign cloud; set to a mock server URL for demos and tests.",
+        "tooltip": "Microsoft Entra ID login endpoint. Leave the default unless you use a sovereign cloud; set to a mock server URL for demos and tests.",
         "placeholder": "https://login.microsoftonline.com",
         "value": "https://login.microsoftonline.com"
       },
@@ -218,7 +218,7 @@
           "type": "integer",
           "name": "confidence",
           "description": "(Optional) Specify an integer value representing the confidence in the accuracy of the data within the indicator that identifies malicious behavior. You can enter any value between 0-100, where 100 is the highest.",
-          "tooltip": "Acceptable values are 0 \u2013 100 with 100 being the highest."
+          "tooltip": "Acceptable values are 0 - 100 with 100 being the highest."
         },
         {
           "title": "Description",
@@ -597,7 +597,7 @@
           "type": "integer",
           "name": "confidence",
           "description": "(Optional) Specify an integer value representing the confidence in the accuracy of the data within the indicator that identifies malicious behavior. You can enter any value between 0-100, where 100 is the highest.",
-          "tooltip": "Acceptable values are 0 \u2013 100 with 100 being the highest."
+          "tooltip": "Acceptable values are 0 - 100 with 100 being the highest."
         },
         {
           "title": "Description",

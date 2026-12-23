@@ -1,0 +1,125 @@
+{
+  "name": "execute_api_request ok-create-bookmark step 0",
+  "priority": 5,
+  "request": {
+    "method": "PUT",
+    "urlPath": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/bookmarks/8c01881c-f663-583f-b79c-e50098807813",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2025-09-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "e002ed73-097a-5072-ad72-51f75afa5206"
+    },
+    "jsonBody": {
+      "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Bookmarks/8c01881c-f663-583f-b79c-e50098807813",
+      "name": "8c01881c-f663-583f-b79c-e50098807813",
+      "etag": "\"535075de-ef3a-5b1b-886c-fe1bf7370810\"",
+      "type": "Microsoft.SecurityInsights/Bookmarks",
+      "properties": {
+        "displayName": "mockpack throwaway bookmark",
+        "created": "1970-01-01T15:57:06.3510239+00:00",
+        "updated": "1970-01-01T15:57:06+00:00",
+        "createdBy": {
+          "objectId": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+          "name": "Bookmark created from external application - example"
+        },
+        "updatedBy": {
+          "objectId": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+          "name": "Bookmark created from external application - example"
+        },
+        "eventTime": "1970-01-01T15:57:06.3510026+00:00",
+        "labels": [],
+        "query": "SecurityAlert | take 1",
+        "incidentInfo": {
+          "incidentId": null,
+          "title": null,
+          "relationName": null,
+          "severity": null
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "ok-create-bookmark",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2025-09-01"
+        },
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"properties\": {\"displayName\": \"mockpack throwaway bookmark\", \"query\": \"SecurityAlert | take 1\"}}"
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://management.azure.com",
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "authority_host": "https://login.microsoftonline.com",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "WorkspaceSubscriptionId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+          "WorkspaceResourceGroup": "example",
+          "WorkspaceName": "example",
+          "verify_ssl": true
+        },
+        "params": {
+          "path": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/bookmarks/8c01881c-f663-583f-b79c-e50098807813",
+          "method": "PUT",
+          "body": {
+            "properties": {
+              "displayName": "person-aecd5700",
+              "query": "SecurityAlert | take 1"
+            }
+          }
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "body": {
+            "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Bookmarks/8c01881c-f663-583f-b79c-e50098807813",
+            "name": "8c01881c-f663-583f-b79c-e50098807813",
+            "etag": "\"535075de-ef3a-5b1b-886c-fe1bf7370810\"",
+            "type": "Microsoft.SecurityInsights/Bookmarks",
+            "properties": {
+              "displayName": "person-aecd5700",
+              "created": "1970-01-01T15:57:06.3510239+00:00",
+              "updated": "1970-01-01T15:57:06+00:00",
+              "createdBy": {
+                "objectId": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+                "name": "Bookmark created from external application - example"
+              },
+              "updatedBy": {
+                "objectId": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+                "name": "Bookmark created from external application - example"
+              },
+              "eventTime": "1970-01-01T15:57:06.3510026+00:00",
+              "labels": [],
+              "query": "SecurityAlert | take 1",
+              "incidentInfo": {
+                "incidentId": null,
+                "title": null,
+                "relationName": null,
+                "severity": null
+              }
+            }
+          }
+        },
+        "error": null
+      }
+    }
+  }
+}

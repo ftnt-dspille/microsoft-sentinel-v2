@@ -9,7 +9,7 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Microsoft Sentinel - 2.0.1",
+      "name": "Sample - Microsoft Sentinel - 2.0.2",
       "description": "Use-case playbooks for the \"Microsoft Sentinel\" v2 connector: triage a Sentinel incident (escalate high severity, comment on every path, note linked bookmarks) or close it with a classification. Clone these into your own collection before editing; the sample collection is replaced on connector upgrade.",
       "visible": true,
       "image": null,

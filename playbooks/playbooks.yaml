@@ -8,7 +8,7 @@
 # Live runs need the connector configured with an Entra ID app registration that holds Microsoft Sentinel
 # Contributor on the workspace. Build the JSON with: fsrpb compile --instance <instance> -o playbooks/playbooks.json playbooks/playbooks.yaml
 
-collection: Sample - Microsoft Sentinel - 2.0.1
+collection: Sample - Microsoft Sentinel - 2.0.2
 description: >-
   Use-case playbooks for the "Microsoft Sentinel" v2 connector: triage a Sentinel incident
   (escalate high severity, comment on every path, note linked bookmarks) or close it with a

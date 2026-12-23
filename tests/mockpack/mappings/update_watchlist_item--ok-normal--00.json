@@ -1,0 +1,132 @@
+{
+  "name": "update_watchlist_item ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "PUT",
+    "urlPath": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/watchlists/mockpackthrowaway/watchlistItems/3905737b-f348-5fe9-8aa7-2d78f55a8a1d",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2025-09-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "d7ca9f0f-3f9c-528c-b9bb-2800784e340a"
+    },
+    "jsonBody": {
+      "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Watchlists/mockpackthrowaway/WatchlistItems/3905737b-f348-5fe9-8aa7-2d78f55a8a1d",
+      "name": "3905737b-f348-5fe9-8aa7-2d78f55a8a1d",
+      "etag": "\"ec781c59-83c1-558b-9d1f-6ab08b7b72c2\"",
+      "type": "Microsoft.SecurityInsights/Watchlists/WatchlistItems",
+      "systemData": {
+        "createdAt": "1970-01-01T15:57:24.1383712Z",
+        "createdBy": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+        "createdByType": "Application",
+        "lastModifiedAt": "1970-01-01T15:57:36.8056237Z",
+        "lastModifiedBy": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+        "lastModifiedByType": "Application"
+      },
+      "properties": {
+        "watchlistItemType": "watchlist-item",
+        "watchlistItemId": "3905737b-f348-5fe9-8aa7-2d78f55a8a1d",
+        "tenantId": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+        "isDeleted": false,
+        "created": "1970-01-01T15:57:24.1383712+00:00",
+        "updated": "1970-01-01T15:57:36.8056237+00:00",
+        "createdBy": {
+          "objectId": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+          "name": "accf5738-e026-56c9-a18d-57cc12d2e2b0"
+        },
+        "updatedBy": {
+          "objectId": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+          "name": "accf5738-e026-56c9-a18d-57cc12d2e2b0"
+        },
+        "itemsKeyValue": {
+          "Account": "mockpack-user-2"
+        },
+        "entityMapping": {}
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "update_watchlist_item",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2025-09-01"
+        },
+        "request_headers": {
+          "accept": "application/json",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"properties\": {\"itemsKeyValue\": {\"Account\": \"mockpack-user-2\"}}}"
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://management.azure.com",
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "authority_host": "https://login.microsoftonline.com",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "WorkspaceSubscriptionId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+          "WorkspaceResourceGroup": "example",
+          "WorkspaceName": "example",
+          "verify_ssl": true
+        },
+        "params": {
+          "watchlistAlias": "mockpackthrowaway",
+          "watchlistItemId": "3905737b-f348-5fe9-8aa7-2d78f55a8a1d",
+          "itemsKeyValue": {
+            "Account": "mockpack-user-2"
+          }
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Watchlists/mockpackthrowaway/WatchlistItems/3905737b-f348-5fe9-8aa7-2d78f55a8a1d",
+          "name": "3905737b-f348-5fe9-8aa7-2d78f55a8a1d",
+          "etag": "\"ec781c59-83c1-558b-9d1f-6ab08b7b72c2\"",
+          "type": "Microsoft.SecurityInsights/Watchlists/WatchlistItems",
+          "systemData": {
+            "createdAt": "1970-01-01T15:57:24.1383712Z",
+            "createdBy": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+            "createdByType": "Application",
+            "lastModifiedAt": "1970-01-01T15:57:36.8056237Z",
+            "lastModifiedBy": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+            "lastModifiedByType": "Application"
+          },
+          "properties": {
+            "watchlistItemType": "watchlist-item",
+            "watchlistItemId": "3905737b-f348-5fe9-8aa7-2d78f55a8a1d",
+            "tenantId": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+            "isDeleted": false,
+            "created": "1970-01-01T15:57:24.1383712+00:00",
+            "updated": "1970-01-01T15:57:36.8056237+00:00",
+            "createdBy": {
+              "objectId": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+              "name": "accf5738-e026-56c9-a18d-57cc12d2e2b0"
+            },
+            "updatedBy": {
+              "objectId": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+              "name": "accf5738-e026-56c9-a18d-57cc12d2e2b0"
+            },
+            "itemsKeyValue": {
+              "Account": "mockpack-user-2"
+            },
+            "entityMapping": {}
+          }
+        },
+        "error": null
+      }
+    }
+  }
+}

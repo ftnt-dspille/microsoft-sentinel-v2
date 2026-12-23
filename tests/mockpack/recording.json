@@ -1,0 +1,1881 @@
+{
+  "cases": [
+    {
+      "operation": "execute_api_request",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "path": "$env:MP_WSP",
+        "method": "GET",
+        "api_version": "2022-10-01"
+      },
+      "note": "Read the workspace tables"
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "ok-create-incident",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "path": "$env:MP_INC_PATH",
+        "method": "PUT",
+        "body": {
+          "properties": {
+            "title": "mockpack throwaway incident",
+            "severity": "Low",
+            "status": "New"
+          }
+        }
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_INC"
+      ]
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "ok-create-bookmark",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "path": "$env:MP_BM_PATH",
+        "method": "PUT",
+        "body": {
+          "properties": {
+            "displayName": "mockpack throwaway bookmark",
+            "query": "SecurityAlert | take 1"
+          }
+        }
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_BM"
+      ]
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "path": "$env:MP_INC_ZERO",
+        "method": "GET"
+      },
+      "note": "Unknown incident id"
+    },
+    {
+      "operation": "get_incident_list",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "$top": 5
+      }
+    },
+    {
+      "operation": "get_incident_list",
+      "case": "ok-paged",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "$top": 1
+      },
+      "note": "Returns nextLink"
+    },
+    {
+      "operation": "get_incident_list",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "$filter": "properties/title eq 'mockpack-no-such-incident'"
+      }
+    },
+    {
+      "operation": "get_incident_list",
+      "case": "err-400",
+      "kind": "error",
+      "variant": "400",
+      "params": {
+        "$filter": "bogus"
+      },
+      "note": "Invalid OData filter"
+    },
+    {
+      "operation": "get_incident",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "incidentId": "$env:MP_INC"
+      }
+    },
+    {
+      "operation": "get_incident",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "incidentId": "a0462ced-c811-57cd-a153-b3aa318fd1bb"
+      }
+    },
+    {
+      "operation": "update_incident",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "incidentId": "$env:MP_INC",
+        "Severity": "Low",
+        "Status": "Active",
+        "Title": "mockpack throwaway incident updated"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_INC"
+      ]
+    },
+    {
+      "operation": "update_incident",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "incidentId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+        "Severity": "Low",
+        "Status": "Active",
+        "Title": "x"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "a0462ced-c811-57cd-a153-b3aa318fd1bb"
+      ]
+    },
+    {
+      "operation": "get_alert_list",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "incidentId": "$env:MP_INC"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_INC"
+      ],
+      "note": "Read-only POST on the throwaway incident"
+    },
+    {
+      "operation": "get_entities_list",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "incidentId": "$env:MP_INC"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_INC"
+      ],
+      "note": "Read-only POST on the throwaway incident"
+    },
+    {
+      "operation": "get_bookmarks_list",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "incidentId": "$env:MP_INC"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_INC"
+      ],
+      "note": "Read-only POST on the throwaway incident"
+    },
+    {
+      "operation": "get_alert_list",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "incidentId": "a0462ced-c811-57cd-a153-b3aa318fd1bb"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "a0462ced-c811-57cd-a153-b3aa318fd1bb"
+      ]
+    },
+    {
+      "operation": "get_entities_list",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "incidentId": "a0462ced-c811-57cd-a153-b3aa318fd1bb"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "a0462ced-c811-57cd-a153-b3aa318fd1bb"
+      ]
+    },
+    {
+      "operation": "get_bookmarks_list",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "incidentId": "a0462ced-c811-57cd-a153-b3aa318fd1bb"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "a0462ced-c811-57cd-a153-b3aa318fd1bb"
+      ]
+    },
+    {
+      "operation": "create_incident_comment",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "incidentId": "$env:MP_INC",
+        "message": "mockpack throwaway comment"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_INC"
+      ]
+    },
+    {
+      "operation": "get_all_incident_comments",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "incidentId": "$env:MP_INC"
+      }
+    },
+    {
+      "operation": "get_incident_comment",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "incidentcommentId": "$env:MP_CMT",
+        "incidentId": "$env:MP_INC"
+      }
+    },
+    {
+      "operation": "get_incident_comment",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "incidentcommentId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+        "incidentId": "$env:MP_INC"
+      }
+    },
+    {
+      "operation": "update_incident_comment",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "incidentcommentId": "$env:MP_CMT",
+        "incidentId": "$env:MP_INC",
+        "message": "mockpack throwaway comment updated"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_INC"
+      ]
+    },
+    {
+      "operation": "delete_incident_comment",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "incidentcommentId": "$env:MP_CMT",
+        "incidentId": "$env:MP_INC"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_INC"
+      ]
+    },
+    {
+      "operation": "get_all_incident_comments",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "incidentId": "$env:MP_INC"
+      },
+      "note": "After the comment was deleted"
+    },
+    {
+      "operation": "create_incident_relations",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "incidentId": "$env:MP_INC",
+        "relationName": "$env:MP_REL",
+        "resourceId": "$env:MP_BM_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_INC"
+      ]
+    },
+    {
+      "operation": "get_all_incident_relations",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "incidentId": "$env:MP_INC"
+      }
+    },
+    {
+      "operation": "get_incident_relations",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "incidentId": "$env:MP_INC",
+        "relationName": "$env:MP_REL"
+      }
+    },
+    {
+      "operation": "get_incident_relations",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "incidentId": "$env:MP_INC",
+        "relationName": "a0462ced-c811-57cd-a153-b3aa318fd1bb"
+      }
+    },
+    {
+      "operation": "update_incident_relations",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "incidentId": "$env:MP_INC",
+        "relationName": "$env:MP_REL2",
+        "resourceId": "$env:MP_BM_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_INC"
+      ],
+      "note": "PUT with a new relation name creates it"
+    },
+    {
+      "operation": "update_incident_relations",
+      "case": "err-409",
+      "kind": "error",
+      "variant": "409",
+      "params": {
+        "incidentId": "$env:MP_INC",
+        "relationName": "$env:MP_REL",
+        "resourceId": "$env:MP_BM_ID"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_INC"
+      ],
+      "note": "Azure answers 409 when the relation name already exists"
+    },
+    {
+      "operation": "delete_incident_relation",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "incidentId": "$env:MP_INC",
+        "relationName": "$env:MP_REL"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_INC"
+      ]
+    },
+    {
+      "operation": "delete_incident_relation",
+      "case": "ok-idempotent",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "incidentId": "$env:MP_INC",
+        "relationName": "$env:MP_REL2"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_INC"
+      ],
+      "note": "Delete is idempotent; second delete of the other relation"
+    },
+    {
+      "operation": "get_all_incident_relations",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "incidentId": "$env:MP_INC"
+      },
+      "note": "After both relations were deleted"
+    },
+    {
+      "operation": "create_watchlist",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "watchlistAlias": "mockpackthrowaway",
+        "displayName": "mockpack throwaway watchlist",
+        "itemsSearchKey": "Account",
+        "provider": "Custom",
+        "source": "Local file",
+        "description": "throwaway"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "mockpackthrowaway"
+      ]
+    },
+    {
+      "operation": "get_all_watchlist",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {}
+    },
+    {
+      "operation": "get_watchlist",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "watchlistAlias": "mockpackthrowaway"
+      }
+    },
+    {
+      "operation": "get_watchlist",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "watchlistAlias": "mockpack-no-such-watchlist"
+      }
+    },
+    {
+      "operation": "update_watchlist",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "watchlistAlias": "mockpackthrowaway",
+        "displayName": "mockpack throwaway watchlist",
+        "itemsSearchKey": "Account",
+        "provider": "Custom",
+        "source": "Local file",
+        "description": "throwaway updated"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "mockpackthrowaway"
+      ]
+    },
+    {
+      "operation": "create_watchlist_item",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "watchlistAlias": "mockpackthrowaway",
+        "itemsKeyValue": {
+          "Account": "mockpack-user"
+        },
+        "watchlistItemId": "$env:MP_WLI"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "mockpackthrowaway"
+      ]
+    },
+    {
+      "operation": "get_all_watchlist_items",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "watchlistAlias": "mockpackthrowaway"
+      }
+    },
+    {
+      "operation": "get_watchlist_item",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "watchlistAlias": "mockpackthrowaway",
+        "watchlistItemId": "$env:MP_WLI"
+      }
+    },
+    {
+      "operation": "get_watchlist_item",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "watchlistAlias": "mockpackthrowaway",
+        "watchlistItemId": "a0462ced-c811-57cd-a153-b3aa318fd1bb"
+      }
+    },
+    {
+      "operation": "update_watchlist_item",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "watchlistAlias": "mockpackthrowaway",
+        "watchlistItemId": "$env:MP_WLI",
+        "itemsKeyValue": {
+          "Account": "mockpack-user-2"
+        }
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "mockpackthrowaway"
+      ]
+    },
+    {
+      "operation": "delete_watchlist_item",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "watchlistAlias": "mockpackthrowaway",
+        "watchlistItemId": "$env:MP_WLI"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "mockpackthrowaway"
+      ]
+    },
+    {
+      "operation": "get_all_watchlist_items",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "watchlistAlias": "mockpackthrowaway"
+      },
+      "note": "After the item was deleted"
+    },
+    {
+      "operation": "delete_watchlist",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "watchlistAlias": "mockpackthrowaway"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "mockpackthrowaway"
+      ]
+    },
+    {
+      "operation": "delete_watchlist",
+      "case": "ok-idempotent",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "watchlistAlias": "mockpackthrowaway"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "mockpackthrowaway"
+      ],
+      "note": "Delete of a watchlist that is already gone"
+    },
+    {
+      "operation": "create_threat_intelligence_indicator",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "displayName": "mockpack-throwaway-indicator",
+        "patternType": "Domain Name",
+        "source": "mockpack",
+        "pattern": "mockpack-throwaway.example.com",
+        "confidence": 10,
+        "description": "throwaway"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/threatIntelligence/main"
+      ]
+    },
+    {
+      "operation": "get_all_threat_intelligence_indicators",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "$top": 5
+      }
+    },
+    {
+      "operation": "get_all_threat_intelligence_indicators",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "$filter": "keywords eq 'mockpacknosuch'"
+      }
+    },
+    {
+      "operation": "get_threat_intelligence_indicator",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "id": "$env:MP_TI"
+      }
+    },
+    {
+      "operation": "get_threat_intelligence_indicator",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "id": "a0462ced-c811-57cd-a153-b3aa318fd1bb"
+      }
+    },
+    {
+      "operation": "update_threat_intelligence_indicator",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "id": "$env:MP_TI",
+        "displayName": "mockpack-throwaway-indicator",
+        "patternType": "Domain Name",
+        "source": "mockpack",
+        "pattern": "mockpack-throwaway.example.com",
+        "confidence": 20,
+        "description": "throwaway updated"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_TI"
+      ]
+    },
+    {
+      "operation": "delete_threat_intelligence_indicator",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "id": "$env:MP_TI"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_TI"
+      ]
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "ok-delete-incident",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "path": "$env:MP_INC_PATH",
+        "method": "DELETE"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_INC"
+      ]
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "ok-delete-bookmark",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "path": "$env:MP_BM_PATH",
+        "method": "DELETE"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MP_BM"
+      ]
+    },
+    {
+      "operation": "create_threat_intelligence_indicator",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "displayName": "x",
+        "patternType": "Domain Name",
+        "source": "x"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "create_threat_intelligence_indicator",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "displayName": "x",
+        "patternType": "Domain Name",
+        "source": "x"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "get_all_threat_intelligence_indicators",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "$top": 1
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "get_all_threat_intelligence_indicators",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "$top": 1
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "get_threat_intelligence_indicator",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "id": "74e8674f-2bc1-53e2-a037-253251fdaeb5"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "get_threat_intelligence_indicator",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "id": "a0462ced-c811-57cd-a153-b3aa318fd1bb"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "update_threat_intelligence_indicator",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+        "displayName": "x",
+        "patternType": "Domain Name",
+        "source": "x"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "update_threat_intelligence_indicator",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "id": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+        "displayName": "x",
+        "patternType": "Domain Name",
+        "source": "x"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "delete_threat_intelligence_indicator",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "id": "74e8674f-2bc1-53e2-a037-253251fdaeb5"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "delete_threat_intelligence_indicator",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "id": "a0462ced-c811-57cd-a153-b3aa318fd1bb"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "get_incident_list",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "Severity": "Low",
+        "Status": "Active",
+        "$top": 1
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "get_incident_list",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "Severity": "Low",
+        "Status": "Active",
+        "$top": 1
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "get_incident",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "incidentId": "74e8674f-2bc1-53e2-a037-253251fdaeb5"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "get_incident",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "incidentId": "a0462ced-c811-57cd-a153-b3aa318fd1bb"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "get_alert_list",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "incidentId": "74e8674f-2bc1-53e2-a037-253251fdaeb5"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "get_alert_list",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "incidentId": "a0462ced-c811-57cd-a153-b3aa318fd1bb"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "get_entities_list",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "incidentId": "74e8674f-2bc1-53e2-a037-253251fdaeb5"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "get_entities_list",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "incidentId": "a0462ced-c811-57cd-a153-b3aa318fd1bb"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "get_bookmarks_list",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "incidentId": "74e8674f-2bc1-53e2-a037-253251fdaeb5"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "get_bookmarks_list",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "incidentId": "a0462ced-c811-57cd-a153-b3aa318fd1bb"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "update_incident",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "incidentId": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+        "Severity": "Low",
+        "Status": "Active",
+        "Title": "x"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "update_incident",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "incidentId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+        "Severity": "Low",
+        "Status": "Active",
+        "Title": "x"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "create_incident_relations",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "incidentId": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+        "relationName": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+        "resourceId": "$env:MP_BM_ID"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "create_incident_relations",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "incidentId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+        "relationName": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+        "resourceId": "$env:MP_BM_ID"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "get_all_incident_relations",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "incidentId": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+        "$top": 1
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "get_all_incident_relations",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "incidentId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+        "$top": 1
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "get_incident_relations",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "incidentId": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+        "relationName": "74e8674f-2bc1-53e2-a037-253251fdaeb5"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "get_incident_relations",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "incidentId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+        "relationName": "a0462ced-c811-57cd-a153-b3aa318fd1bb"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "update_incident_relations",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "incidentId": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+        "relationName": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+        "resourceId": "$env:MP_BM_ID"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "update_incident_relations",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "incidentId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+        "relationName": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+        "resourceId": "$env:MP_BM_ID"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "delete_incident_relation",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "incidentId": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+        "relationName": "74e8674f-2bc1-53e2-a037-253251fdaeb5"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "delete_incident_relation",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "incidentId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+        "relationName": "a0462ced-c811-57cd-a153-b3aa318fd1bb"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "create_incident_comment",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "incidentId": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+        "message": "x"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "create_incident_comment",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "incidentId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+        "message": "x"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "get_all_incident_comments",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "incidentId": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+        "$top": 1
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "get_all_incident_comments",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "incidentId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+        "$top": 1
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "get_incident_comment",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "incidentId": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+        "incidentcommentId": "74e8674f-2bc1-53e2-a037-253251fdaeb5"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "get_incident_comment",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "incidentId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+        "incidentcommentId": "a0462ced-c811-57cd-a153-b3aa318fd1bb"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "update_incident_comment",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "incidentId": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+        "incidentcommentId": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+        "message": "x"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "update_incident_comment",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "incidentId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+        "incidentcommentId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+        "message": "x"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "delete_incident_comment",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "incidentId": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+        "incidentcommentId": "74e8674f-2bc1-53e2-a037-253251fdaeb5"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "delete_incident_comment",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "incidentId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+        "incidentcommentId": "a0462ced-c811-57cd-a153-b3aa318fd1bb"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "create_watchlist",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "watchlistAlias": "mockpack-no-such-watchlist",
+        "displayName": "x",
+        "source": "x",
+        "itemsSearchKey": "Account",
+        "provider": "Custom"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "create_watchlist",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "watchlistAlias": "mockpack-no-such-watchlist",
+        "displayName": "x",
+        "source": "x",
+        "itemsSearchKey": "Account",
+        "provider": "Custom"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "get_all_watchlist",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {},
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "get_all_watchlist",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {},
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "get_watchlist",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "watchlistAlias": "mockpack-no-such-watchlist"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "get_watchlist",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "watchlistAlias": "mockpack-no-such-watchlist"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "update_watchlist",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "watchlistAlias": "mockpack-no-such-watchlist",
+        "displayName": "x",
+        "source": "x",
+        "itemsSearchKey": "Account",
+        "provider": "Custom"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "update_watchlist",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "watchlistAlias": "mockpack-no-such-watchlist",
+        "displayName": "x",
+        "source": "x",
+        "itemsSearchKey": "Account",
+        "provider": "Custom"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "delete_watchlist",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "watchlistAlias": "mockpack-no-such-watchlist"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "delete_watchlist",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "watchlistAlias": "mockpack-no-such-watchlist"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "create_watchlist_item",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "watchlistAlias": "mockpack-no-such-watchlist",
+        "watchlistItemId": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+        "itemsKeyValue": {
+          "Account": "x"
+        }
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "create_watchlist_item",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "watchlistAlias": "mockpack-no-such-watchlist",
+        "watchlistItemId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+        "itemsKeyValue": {
+          "Account": "x"
+        }
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "get_all_watchlist_items",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "watchlistAlias": "mockpack-no-such-watchlist"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "get_all_watchlist_items",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "watchlistAlias": "mockpack-no-such-watchlist"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "get_watchlist_item",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "watchlistAlias": "mockpack-no-such-watchlist",
+        "watchlistItemId": "74e8674f-2bc1-53e2-a037-253251fdaeb5"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "get_watchlist_item",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "watchlistAlias": "mockpack-no-such-watchlist",
+        "watchlistItemId": "a0462ced-c811-57cd-a153-b3aa318fd1bb"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "update_watchlist_item",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "watchlistAlias": "mockpack-no-such-watchlist",
+        "watchlistItemId": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+        "itemsKeyValue": {
+          "Account": "x"
+        }
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "update_watchlist_item",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "watchlistAlias": "mockpack-no-such-watchlist",
+        "watchlistItemId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+        "itemsKeyValue": {
+          "Account": "x"
+        }
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "delete_watchlist_item",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "watchlistAlias": "mockpack-no-such-watchlist",
+        "watchlistItemId": "74e8674f-2bc1-53e2-a037-253251fdaeb5"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "delete_watchlist_item",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "watchlistAlias": "mockpack-no-such-watchlist",
+        "watchlistItemId": "a0462ced-c811-57cd-a153-b3aa318fd1bb"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "params": {
+        "path": "$env:MP_WSP",
+        "method": "GET",
+        "api_version": "2022-10-01"
+      },
+      "config": {
+        "client_secret": "$env:MP_WRONG_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "Wrong client secret: the token endpoint refuses it"
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "path": "$env:MP_WSP",
+        "method": "GET",
+        "api_version": "2022-10-01"
+      },
+      "config": {
+        "client_id": "$env:M365_BOT_CLIENT_ID",
+        "client_secret": "$env:M365_BOT_CLIENT_SECRET"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "/providers/Microsoft.SecurityInsights",
+        "/tables"
+      ],
+      "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed"
+    }
+  ],
+  "connector_config": {
+    "resource": "https://management.azure.com",
+    "tenant_id": "$env:M365_TENANT_ID",
+    "authority_host": "https://login.microsoftonline.com",
+    "client_id": "$env:M365_CLIENT_ID",
+    "client_secret": "$env:M365_CLIENT_SECRET",
+    "WorkspaceSubscriptionId": "$env:MP_SUB",
+    "WorkspaceResourceGroup": "$env:MP_RG",
+    "WorkspaceName": "$env:MP_WS",
+    "verify_ssl": true
+  },
+  "data_class": "tenant"
+}

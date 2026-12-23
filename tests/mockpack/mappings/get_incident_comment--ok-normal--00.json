@@ -1,0 +1,94 @@
+{
+  "name": "get_incident_comment ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/incidents/fbfb99fa-8638-50fa-8d5b-b6cd76989126/comments/e4a62ca9-f5ab-5210-bf49-92499195538b",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2025-09-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "4c20b091-50c9-5b7d-83e0-7629109615cf"
+    },
+    "jsonBody": {
+      "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/fbfb99fa-8638-50fa-8d5b-b6cd76989126/Comments/e4a62ca9-f5ab-5210-bf49-92499195538b",
+      "name": "e4a62ca9-f5ab-5210-bf49-92499195538b",
+      "etag": "\"d4b65aaa-bda0-555f-8b58-e4bba5a1ca5d\"",
+      "type": "Microsoft.SecurityInsights/Incidents/Comments",
+      "properties": {
+        "message": "mockpack throwaway comment",
+        "createdTimeUtc": "1970-01-01T15:57:12.1532625Z",
+        "lastModifiedTimeUtc": "1970-01-01T15:57:12.1532625Z",
+        "author": {
+          "objectId": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+          "email": null,
+          "name": "Comment created from external application - example",
+          "userPrincipalName": null
+        }
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_incident_comment",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2025-09-01"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://management.azure.com",
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "authority_host": "https://login.microsoftonline.com",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "WorkspaceSubscriptionId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+          "WorkspaceResourceGroup": "example",
+          "WorkspaceName": "example",
+          "verify_ssl": true
+        },
+        "params": {
+          "incidentcommentId": "e4a62ca9-f5ab-5210-bf49-92499195538b",
+          "incidentId": "fbfb99fa-8638-50fa-8d5b-b6cd76989126"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/fbfb99fa-8638-50fa-8d5b-b6cd76989126/Comments/e4a62ca9-f5ab-5210-bf49-92499195538b",
+          "name": "e4a62ca9-f5ab-5210-bf49-92499195538b",
+          "etag": "\"d4b65aaa-bda0-555f-8b58-e4bba5a1ca5d\"",
+          "type": "Microsoft.SecurityInsights/Incidents/Comments",
+          "properties": {
+            "message": "mockpack throwaway comment",
+            "createdTimeUtc": "1970-01-01T15:57:12.1532625Z",
+            "lastModifiedTimeUtc": "1970-01-01T15:57:12.1532625Z",
+            "author": {
+              "objectId": "1ea6824d-690a-5c4a-ba5f-d4b6fd365fe3",
+              "email": null,
+              "name": "Comment created from external application - example",
+              "userPrincipalName": null
+            }
+          }
+        },
+        "error": null
+      }
+    }
+  }
+}

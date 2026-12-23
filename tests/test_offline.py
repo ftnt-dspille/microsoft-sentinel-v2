@@ -216,7 +216,7 @@ def test_no_pyfsr_in_the_connector():
 def test_no_en_or_em_dashes_in_tracked_text():
     bad = []
     for path in REPO.rglob("*"):
-        if not path.is_file() or any(part in (".venv", "dist", ".git", "__pycache__", ".pytest_cache") for part in path.parts):
+        if not path.is_file() or any(part in (".venv", "dist", "mockpack", ".git", "__pycache__", ".pytest_cache") for part in path.parts):
             continue
         if path.suffix in (".png", ".gif", ".jpg", ".pyc", ".tgz"):
             continue

@@ -1,0 +1,55 @@
+{
+  "schema_version": "1",
+  "name": "microsoft-sentinel-v2",
+  "version": "0.1.0",
+  "vendor": "Microsoft",
+  "product": "Microsoft Sentinel",
+  "connector": "microsoft-sentinel-v2",
+  "operations": [
+    "create_threat_intelligence_indicator",
+    "get_all_threat_intelligence_indicators",
+    "get_threat_intelligence_indicator",
+    "update_threat_intelligence_indicator",
+    "delete_threat_intelligence_indicator",
+    "get_incident_list",
+    "get_incident",
+    "get_alert_list",
+    "get_entities_list",
+    "get_bookmarks_list",
+    "update_incident",
+    "create_incident_relations",
+    "get_all_incident_relations",
+    "get_incident_relations",
+    "update_incident_relations",
+    "delete_incident_relation",
+    "create_incident_comment",
+    "get_all_incident_comments",
+    "get_incident_comment",
+    "update_incident_comment",
+    "delete_incident_comment",
+    "create_watchlist",
+    "get_all_watchlist",
+    "get_watchlist",
+    "update_watchlist",
+    "delete_watchlist",
+    "create_watchlist_item",
+    "get_all_watchlist_items",
+    "get_watchlist_item",
+    "update_watchlist_item",
+    "delete_watchlist_item",
+    "execute_api_request"
+  ],
+  "data_class": "tenant",
+  "recorded_at": null,
+  "api_version": "2025-09-01",
+  "sources": [
+    {
+      "vendor": "Microsoft",
+      "api_version": "2025-09-01",
+      "docs": "https://learn.microsoft.com/"
+    }
+  ],
+  "match": {
+    "query": "relaxed"
+  }
+}

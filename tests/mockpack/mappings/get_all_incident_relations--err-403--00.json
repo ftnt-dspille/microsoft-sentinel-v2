@@ -1,0 +1,74 @@
+{
+  "name": "get_all_incident_relations err-403 step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/incidents/ee9474cf-6ab0-5180-8f09-65d5157d6add/relations",
+    "queryParameters": {
+      "$top": {
+        "equalTo": "1"
+      },
+      "api-version": {
+        "equalTo": "2025-09-01"
+      }
+    }
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "35689807-f733-5081-af92-a7ee401e15db"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "AuthorizationFailed",
+        "message": "The client 'feae39ad-7da2-523f-84c3-555920371530' with object id '097dc5ee-2b83-53c2-b981-fe8b28498d50' does not have authorization to perform action 'Microsoft.SecurityInsights/incidents/relations/read' over scope '/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/incidents/ee9474cf-6ab0-5180-8f09-65d5157d6add' or the scope is invalid. If access was recently granted, please refresh your credentials."
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_all_incident_relations",
+      "case": "err-403",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "$top": "1",
+          "api-version": "2025-09-01"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://management.azure.com",
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "authority_host": "https://login.microsoftonline.com",
+          "client_id": "feae39ad-7da2-523f-84c3-555920371530",
+          "client_secret": "REDACTED",
+          "WorkspaceSubscriptionId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+          "WorkspaceResourceGroup": "example",
+          "WorkspaceName": "example",
+          "verify_ssl": true
+        },
+        "params": {
+          "incidentId": "ee9474cf-6ab0-5180-8f09-65d5157d6add",
+          "$top": 1
+        },
+        "variant": "403",
+        "data_class": "tenant",
+        "note": "App registration with no Azure RBAC role on the workspace: ARM answers 403 AuthorizationFailed",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "HTTP 403 GET: AuthorizationFailed: The client 'feae39ad-7da2-523f-84c3-555920371530' with object id '097dc5ee-2b83-53c2-b981-fe8b28498d50' does not have authorization to perform action 'Microsoft.SecurityInsights/incidents/relations/read' over scope '/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/incidents/ee9474cf-6ab0-5180-8f09-65d5157d6add' or the scope is invalid. If access was recently granted, please refresh your credentials."
+        }
+      }
+    }
+  }
+}

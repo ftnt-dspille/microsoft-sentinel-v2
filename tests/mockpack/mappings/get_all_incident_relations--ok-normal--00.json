@@ -1,0 +1,89 @@
+{
+  "name": "get_all_incident_relations ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/incidents/fbfb99fa-8638-50fa-8d5b-b6cd76989126/relations",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2025-09-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "2d97f66d-4c3d-5933-b9e3-82aa76dddbcc"
+    },
+    "jsonBody": {
+      "value": [
+        {
+          "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/fbfb99fa-8638-50fa-8d5b-b6cd76989126/relations/66ee7397-bfb3-5866-b93f-5c96d2541f51",
+          "name": "66ee7397-bfb3-5866-b93f-5c96d2541f51",
+          "etag": "\"1f1a1b13-e8e1-51a2-a1a0-1edc8d3e208e\"",
+          "type": "Microsoft.SecurityInsights/Incidents/relations",
+          "properties": {
+            "relatedResourceId": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Bookmarks/8c01881c-f663-583f-b79c-e50098807813",
+            "relatedResourceName": "8c01881c-f663-583f-b79c-e50098807813",
+            "relatedResourceType": "Microsoft.SecurityInsights/Bookmarks"
+          }
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_all_incident_relations",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2025-09-01"
+        },
+        "request_headers": {
+          "accept": "application/json"
+        },
+        "request_body": null
+      },
+      "case_meta": {
+        "config": {
+          "resource": "https://management.azure.com",
+          "tenant_id": "74e8674f-2bc1-53e2-a037-253251fdaeb5",
+          "authority_host": "https://login.microsoftonline.com",
+          "client_id": "accf5738-e026-56c9-a18d-57cc12d2e2b0",
+          "client_secret": "REDACTED",
+          "WorkspaceSubscriptionId": "a0462ced-c811-57cd-a153-b3aa318fd1bb",
+          "WorkspaceResourceGroup": "example",
+          "WorkspaceName": "example",
+          "verify_ssl": true
+        },
+        "params": {
+          "incidentId": "fbfb99fa-8638-50fa-8d5b-b6cd76989126"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "value": [
+            {
+              "id": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Incidents/fbfb99fa-8638-50fa-8d5b-b6cd76989126/relations/66ee7397-bfb3-5866-b93f-5c96d2541f51",
+              "name": "66ee7397-bfb3-5866-b93f-5c96d2541f51",
+              "etag": "\"1f1a1b13-e8e1-51a2-a1a0-1edc8d3e208e\"",
+              "type": "Microsoft.SecurityInsights/Incidents/relations",
+              "properties": {
+                "relatedResourceId": "/subscriptions/a0462ced-c811-57cd-a153-b3aa318fd1bb/resourceGroups/example/providers/Microsoft.OperationalInsights/workspaces/example/providers/Microsoft.SecurityInsights/Bookmarks/8c01881c-f663-583f-b79c-e50098807813",
+                "relatedResourceName": "8c01881c-f663-583f-b79c-e50098807813",
+                "relatedResourceType": "Microsoft.SecurityInsights/Bookmarks"
+              }
+            }
+          ]
+        },
+        "error": null
+      }
+    }
+  }
+}
