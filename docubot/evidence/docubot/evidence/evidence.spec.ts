@@ -12,7 +12,7 @@ const C = {
   alertUuid: '1e48f0c2-e2f6-4574-9dd2-1e02c04bfc64',
   alertProof: 'sentinel-eb3f6754',
   runName: 'Sentinel Incident Triage',
-  runPk: '537835',
+  runPk: '720339',
   runExpect: 'Sentinel Incident Triage',
   outputSteps: ['Comment With Bookmarks', 'Escalate Incident', 'Get Incident'],
 };
