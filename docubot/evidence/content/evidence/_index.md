@@ -4,7 +4,8 @@ weight: 1
 ---
 
 The Sentinel connector shown here is the v2 install. The legacy install shares
-the tile title but carries no configurations.
+the tile title but carries no configurations. The playbook run on this page used
+a mock Microsoft service, not a real tenant.
 
 The connector's Configurations tab for the v2 install, with the sentinel-v2-lab
 configuration selected.
@@ -24,13 +25,13 @@ the `sentinel-` source identifier.
 <!-- step: ev01-03-ingested-alert -->
 ![sentinel-03-ingested-alert](sentinel-03-ingested-alert.png?height=600px)
 
-The Sentinel Incident Triage run, FINISHED, from the executed logs.
+The Sentinel Incident Triage run, FINISHED, against a mock Microsoft service.
+The incident was set to active and commented on.
 
 <!-- step: ev01-04-usecase-run -->
 ![sentinel-04-usecase-run](sentinel-04-usecase-run.png?height=600px)
 
-The OUTPUT pane of the Comment With Bookmarks step. It shows the incident
-comment the connector created, with its bookmark references.
+The OUTPUT pane of the Get Incident step, the incident from the mock service.
 
 <!-- step: ev01-05-step-output -->
 ![sentinel-05-step-output](sentinel-05-step-output.png?height=600px)

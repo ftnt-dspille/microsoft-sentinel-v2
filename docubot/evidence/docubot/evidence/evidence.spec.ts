@@ -1,6 +1,7 @@
 // Evidence for the Microsoft Sentinel connector on a FortiSOAR box: its configuration and a use-case playbook run.
 // Read-only: nothing is created, enabled or deleted. The record and the run below belong to the box the pictures come from:
 // point them at your own.
+// The run used a mock Microsoft service, not a real tenant.
 //   make chapter T=../../ConnectorsV2/microsoft-sentinel/docubot/evidence CH=evidence      (from the docubot kit)
 import { chapter, fortisoar, fortisoarPolicy, waitForAngular, type StepCtx } from 'docubot';
 import * as h from './helpers';
@@ -14,7 +15,7 @@ const C = {
   runName: 'Sentinel Incident Triage',
   runPk: '720339',
   runExpect: 'Sentinel Incident Triage',
-  outputSteps: ['Comment With Bookmarks', 'Escalate Incident', 'Get Incident'],
+  outputSteps: ['Get Incident'],
 };
 const must = (ok: boolean, msg: string): void => { if (!ok) throw new Error(msg); };
 
